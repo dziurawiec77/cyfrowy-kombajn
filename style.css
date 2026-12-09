@@ -120,3 +120,17 @@ canvas { max-width: 100%; height: auto }
   main { padding-top: 1rem }
   .hero { border-radius: 17px; min-height: 0 }
 }
+.qr-canvas { max-width: min(100%, 22rem); image-rendering: pixelated; }
+.plot { margin: .5rem 0; max-width: 700px; }
+.plot figcaption { color: var(--muted); font-size: .88rem; }
+.data-chart { width: 100%; height: auto; overflow: visible; }
+.data-chart text { font: 11px system-ui; fill: var(--text); }
+.chart-grid { stroke: var(--line); stroke-width: 1; }
+.chart-stroke { stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.chart-fill { fill: var(--accent); }
+[hidden] { display: none !important; }
+.clock-display { font: 760 clamp(1.7rem, 8vw, 3rem)/1.2 ui-monospace, monospace; color: var(--accent); overflow-wrap: anywhere; }
+.wheel { width: min(100%, 22rem); }
+.task-list { margin: 0; padding: 0; list-style: none; }
+.task-list li { padding: .5rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: .75rem; overflow-wrap: anywhere; }
+.task-done label { text-decoration: line-through; color: var(--muted); }

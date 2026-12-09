@@ -6,3 +6,4 @@
 - Zapisano zakres 54 narzędzi, kryteria wydania i punkt wznowienia.
 - Dodano katalog, wyszukiwarkę, ulubione, ustawienia, kopię danych, PWA i osiem narzędzi tekstowych.
 - Zaliczone testy jednostkowe oraz test przeglądarkowy kategorii Tekst.
+- Wdrożono pierwszą wersję przez GitHub Actions. Dodano i zweryfikowano 10 narzędzi informatycznych i 7 organizacyjnych.

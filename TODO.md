@@ -33,16 +33,16 @@
 
 ## Informatyka i internet (10)
 
-- [ ] Generowanie i odczyt QR
-- [ ] UUID
-- [ ] JSON
-- [ ] Base64
-- [ ] BIN, DEC, HEX, OCT
-- [ ] Podsieci IPv4
-- [ ] Adresy URL
-- [ ] Czas pobierania
-- [ ] Analiza logów CSV HWiNFO i AIDA64
-- [ ] Struktury katalogów z eksportem
+- [x] Generowanie i odczyt QR
+- [x] UUID
+- [x] JSON
+- [x] Base64
+- [x] BIN, DEC, HEX, OCT
+- [x] Podsieci IPv4
+- [x] Adresy URL
+- [x] Czas pobierania
+- [x] Analiza logów CSV HWiNFO i AIDA64
+- [x] Struktury katalogów z eksportem
 
 ## Statystyka i studia (10)
 
@@ -59,13 +59,13 @@
 
 ## Czas i organizacja (7)
 
-- [ ] Wiek i różnica dat
-- [ ] Dni robocze
-- [ ] Stoper i minutnik
-- [ ] Odliczanie do daty
-- [ ] Lista zadań
-- [ ] Losowanie i koło decyzyjne
-- [ ] Listy kontrolne
+- [x] Wiek i różnica dat
+- [x] Dni robocze
+- [x] Stoper i minutnik
+- [x] Odliczanie do daty
+- [x] Lista zadań
+- [x] Losowanie i koło decyzyjne
+- [x] Listy kontrolne
 
 ## Geografia (5)
 
@@ -79,5 +79,5 @@
 
 - [ ] Wyszukiwanie, ulubione, ostatnio używane, 3 motywy, kopia danych
 - [ ] Testy przeglądarkowe, dostępność, PWA i offline
-- [ ] GitHub Actions i publiczne GitHub Pages
+- [x] GitHub Actions i publiczne GitHub Pages
 - [ ] Raport testów i archiwum V1.0 z SHA-256

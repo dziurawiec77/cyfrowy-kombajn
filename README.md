@@ -25,3 +25,5 @@ Aplikacja przechowuje ustawienia, ulubione, historię i notatki w przeglądarce.
 
 - Marked 16.4.2, MIT, [licencja](LICENSE-marked.md).
 - DOMPurify 3.5.1, Apache-2.0, [licencja](LICENSE-dompurify.txt).
+- QR Code Generator 2.0.4, MIT, [licencja](LICENSE-qrcode.txt).
+- jsQR 1.4.0, Apache-2.0, [licencja](LICENSE-jsqr.txt).

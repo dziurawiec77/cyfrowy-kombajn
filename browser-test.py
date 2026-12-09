@@ -90,6 +90,127 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Znajdź i zamień").click()
     expect(page.get_by_text("Wpisz szukany tekst.")).to_be_visible()
 
+    tool("qr")
+    page.get_by_label("Treść do zakodowania").fill("Test QR: łódź 123")
+    page.get_by_role("button", name="Generuj QR").click()
+    with page.expect_download() as qr_picked:
+        page.get_by_role("button", name="Pobierz kod QR").click()
+    page.get_by_label("Zdjęcie kodu (.jpg, .png, .webp)").set_input_files(qr_picked.value.path())
+    page.get_by_role("button", name="Odczytaj QR").click()
+    expect(page.get_by_label("Wynik")).to_have_value("Test QR: łódź 123")
+
+    tool("uuid")
+    page.get_by_label("Liczba identyfikatorów").fill("3")
+    page.get_by_role("button", name="Generuj UUID").click()
+    identifiers = page.get_by_label("Wynik")
+    expect(identifiers).to_have_value(re.compile(r"^[0-9a-f]{8}-.+", re.S))
+    values = identifiers.input_value().splitlines()
+    assert len(set(values)) == 3 and all(re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4})-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}", x) for x in values)
+
+    tool("json")
+    page.get_by_label("Edytor JSON").fill('{"ogromna":9007199254740993,"lista":[]}')
+    page.get_by_role("button", name="Sprawdź i sformatuj").click()
+    expect(page.get_by_label("Wynik")).to_have_value(re.compile(r'9007199254740993,\n'))
+    page.get_by_label("Edytor JSON").fill("{")
+    page.get_by_role("button", name="Sprawdź i sformatuj").click()
+    expect(page.get_by_text(re.compile("Błąd składni JSON"))).to_be_visible()
+
+    tool("base64")
+    page.get_by_label("Tekst lub Base64").fill("łódź")
+    page.get_by_role("button", name="Konwertuj").click()
+    expect(page.get_by_label("Wynik")).to_have_value("xYLDs2TFug==")
+
+    tool("systemy")
+    page.get_by_label("Liczba całkowita").fill("255")
+    page.get_by_role("button", name="Przelicz").click()
+    expect(page.get_by_role("row", name="HEX FF")).to_be_visible()
+
+    tool("cidr")
+    page.get_by_label("IPv4 z prefiksem CIDR").fill("192.168.1.73/26")
+    page.get_by_role("button", name="Oblicz podsieć").click()
+    expect(page.get_by_role("row", name="Maska 255.255.255.192")).to_be_visible()
+
+    tool("url")
+    page.get_by_label("Pełny adres URL").fill("https://example.test/strona?klucz=%C5%82#czesc")
+    page.get_by_role("button", name="Przeanalizuj").click()
+    expect(page.get_by_role("row", name="klucz ł")).to_be_visible()
+
+    tool("pobieranie")
+    page.get_by_role("button", name="Oblicz czas").click()
+    expect(page.get_by_text(re.compile("Szacowany czas: 80 s"))).to_be_visible()
+
+    tool("logi")
+    page.get_by_label("Plik CSV lub TSV").set_input_files({
+        "name": "hwinfo-format.csv", "mimeType": "text/csv",
+        "buffer": "Date;Time;CPU [°C]\r\n09.12.2026;01:06:01;19,5\r\n09.12.2026;01:06:02;20,5".encode("utf-8-sig")
+    })
+    page.get_by_role("button", name="Analizuj log").click()
+    expect(page.get_by_role("row", name="CPU [°C] 19,5 20,5 20 2")).to_be_visible()
+    expect(page.get_by_role("img", name="Wykres: CPU [°C]")).to_be_visible()
+    page.get_by_label("Plik CSV lub TSV").set_input_files({
+        "name": "aida64-format.csv", "mimeType": "text/csv",
+        "buffer": 'Date,Time,"CPU [°C]",Fan [RPM]\r\n2026-12-09,01:06:01,54,1120\r\n2026-12-09,01:06:02,62,1320'.encode("cp1252")
+    })
+    page.get_by_label("Kodowanie pliku").select_option("windows-1252")
+    page.get_by_role("button", name="Analizuj log").click()
+    expect(page.get_by_role("row", name=re.compile(r"Fan \[RPM\] 1.?120 1.?320 1.?220 2"))).to_be_visible()
+
+    tool("katalogi")
+    page.get_by_role("button", name="Utwórz strukturę").click()
+    expect(page.get_by_label("Wynik")).to_have_value(re.compile(r"src/.*index.js", re.S))
+    with page.expect_download() as structure:
+        page.get_by_role("button", name="Pobierz ścieżki JSON").click()
+    assert "src/index.js" in open(structure.value.path(), encoding="utf-8").read()
+
+    tool("wiek")
+    page.get_by_label("Data urodzenia lub początkowa").fill("2000-02-29")
+    page.get_by_label("Data końcowa").fill("2021-02-28")
+    page.get_by_role("button", name="Oblicz różnicę").click()
+    expect(page.get_by_role("row", name="Pełne lata 21")).to_be_visible()
+
+    tool("robocze")
+    page.get_by_label("Data początkowa").fill("2026-12-24")
+    page.get_by_label("Data końcowa").fill("2026-12-24")
+    page.get_by_role("button", name="Policz dni robocze").click()
+    expect(page.get_by_role("row", name="Dni robocze 0")).to_be_visible()
+
+    tool("zegar")
+    page.get_by_role("button", name="Start").click()
+    expect(page.get_by_role("button", name="Pauza")).to_be_enabled()
+    page.get_by_role("button", name="Pauza").click()
+    page.get_by_role("button", name="Resetuj").click()
+    expect(page.get_by_label("Aktualny czas")).to_have_text("00:00:00,00")
+    page.get_by_label("Tryb").select_option("timer")
+    page.get_by_label("Minuty").fill("0")
+    page.get_by_label("Sekundy").fill("1")
+    page.get_by_role("button", name="Start").click()
+    expect(page.get_by_text("Minutnik zakończył odliczanie.")).to_be_visible()
+
+    tool("odliczanie")
+    page.get_by_label("Data i godzina").fill("2020-01-01T10:00")
+    page.get_by_role("button", name="Uruchom odliczanie").click()
+    expect(page.get_by_text("Wybrany termin minął.")).to_be_visible()
+
+    tool("zadania")
+    page.get_by_label("Nowe zadanie").fill("Przetestuj zadania")
+    page.get_by_role("button", name="Dodaj zadanie").click()
+    page.get_by_role("checkbox", name="Przetestuj zadania").check()
+    page.reload()
+    expect(page.get_by_role("checkbox", name="Przetestuj zadania")).to_be_checked()
+
+    tool("losowanie")
+    page.get_by_label("Opcje (jedna w wierszu)").fill("Łódź\nInowrocław")
+    page.get_by_role("button", name="Zakręć kołem i wylosuj").click()
+    expect(page.get_by_text(re.compile("Wynik losowania: (Łódź|Inowrocław)"))).to_be_visible()
+
+    tool("lista")
+    page.get_by_label("Pozycje listy, każda w osobnym wierszu").fill("Rozdział 1\nRozdział 2")
+    page.get_by_role("button", name="Utwórz listę kontrolną").click()
+    page.get_by_role("checkbox", name="Rozdział 1").check()
+    with page.expect_download() as checklist:
+        page.get_by_role("button", name="Pobierz Markdown").click()
+    assert open(checklist.value.path(), encoding="utf-8").read().splitlines() == ["- [x] Rozdział 1", "- [ ] Rozdział 2"]
+
     page.get_by_role("link", name="Ustawienia", exact=True).click()
     page.get_by_label("Motyw", exact=True).select_option("dark")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
@@ -118,4 +239,4 @@ with sync_playwright() as pw:
     assert errors == [], errors
     assert external == [], external
     browser.close()
-    print("8/8 narzędzi tekstowych, mobilny układ, ulubione, kopia, motyw, manifest i tryb offline: OK")
+    print("25/25 narzędzi Tekst, Informatyka i internet oraz Czas i organizacja; wspólny interfejs i offline: OK")
