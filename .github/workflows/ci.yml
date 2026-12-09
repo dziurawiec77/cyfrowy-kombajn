@@ -1,0 +1,45 @@
+name: Testy Cyfrowego Kombajnu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kombajn-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm test
+      - name: Przygotowanie Chromium
+        run: |
+          python3 -m pip install 'playwright==1.62.0'
+          python3 -m playwright install --with-deps chromium
+      - name: Wariant publiczny
+        run: |
+          npm run build
+          python3 -m http.server 5173 --bind 127.0.0.1 --directory dist &
+          python3 browser-test.py http://127.0.0.1:5173/
+      - name: Wariant prywatny
+        run: |
+          npm run build:vercel
+          export KOMBAJN_PASSWORD="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(24).toString("hex"))')"
+          export KOMBAJN_SESSION_SECRET="$(node -e 'process.stdout.write(require("node:crypto").randomBytes(48).toString("hex"))')"
+          export KOMBAJN_TEST_PASSWORD="$KOMBAJN_PASSWORD"
+          PORT=5174 node local-private.mjs &
+          python3 browser-test.py http://127.0.0.1:5174/ --private --theme dark
