@@ -22,14 +22,14 @@
 
 ## Tekst (8)
 
-- [ ] Licznik słów, znaków i zdań
-- [ ] Zmiana wielkości liter
-- [ ] Usuwanie spacji i powtórzeń
-- [ ] Sortowanie wierszy
-- [ ] Porównywanie tekstów
-- [ ] Notatnik
-- [ ] Markdown na HTML z podglądem
-- [ ] Wyszukiwanie i zamiana
+- [x] Licznik słów, znaków i zdań
+- [x] Zmiana wielkości liter
+- [x] Usuwanie spacji i powtórzeń
+- [x] Sortowanie wierszy
+- [x] Porównywanie tekstów
+- [x] Notatnik
+- [x] Markdown na HTML z podglądem
+- [x] Wyszukiwanie i zamiana
 
 ## Informatyka i internet (10)
 

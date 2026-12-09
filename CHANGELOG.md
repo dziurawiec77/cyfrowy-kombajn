@@ -4,3 +4,5 @@
 
 - Utworzono repozytorium publiczne i gałąź `main`.
 - Zapisano zakres 54 narzędzi, kryteria wydania i punkt wznowienia.
+- Dodano katalog, wyszukiwarkę, ulubione, ustawienia, kopię danych, PWA i osiem narzędzi tekstowych.
+- Zaliczone testy jednostkowe oraz test przeglądarkowy kategorii Tekst.
