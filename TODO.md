@@ -88,6 +88,7 @@
 - [x] Prywatna funkcja Vercel, sesja, ograniczenie prób i mechanizm blokowania.
 - [x] Kontrola produkcyjna 54/54, bramka i zasoby, publikacja Vercel.
 - [x] Wyłączenie GitHub Pages oraz starego workflow publikacyjnego (HTTP 404).
-- [ ] Potwierdzenie przez właściciela zakresu instalacji aplikacji Vercel w GitHub, połączenie projektu z main i weryfikacja automatycznego wdrożenia.
+- [x] Potwierdzenie przez właściciela zakresu instalacji aplikacji Vercel w GitHub i połączenie projektu z repozytorium.
+- [ ] Weryfikacja automatycznego wdrożenia z main.
 - [x] CI testujący publiczny i prywatny wariant bez publikacji Pages; obie instalacje PWA zaliczone.
-- [ ] Zapis kompletnego archiwum V1.1.
+- [x] Zapis kompletnego archiwum V1.1, kontrola SHA-256 i odtworzenie.

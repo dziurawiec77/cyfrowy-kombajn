@@ -6,5 +6,5 @@
 4. Lokalny wariant prywatny można testować z tymczasowymi, dowolnymi wartościami obu zmiennych i poleceniem `npm run dev:private` na http://127.0.0.1:5174/. Sekret podpisu powinien mieć co najmniej 32 znaki.
 5. Test przeglądarkowy: zainstaluj Playwright 1.62.0 i Chromium, uruchom `python browser-test.py ADRES/` dla publicznej wersji albo z flagą `--private` i ustawioną w środowisku testowym zmienną `KOMBAJN_TEST_PASSWORD` dla prywatnej wersji.
 6. Produkcja jest już dostępna pod https://cyfrowy-kombajn.vercel.app/. Dawne GitHub Pages i jego workflow są wyłączone. Nie włączaj starej publikacji przy odtwarzaniu w nowym repozytorium.
-7. Do domknięcia automatycznego wdrażania w istniejącym projekcie: właściciel zatwierdza dostęp istniejącej aplikacji Vercel w GitHub do repozytorium `dziurawiec77/cyfrowy-kombajn`. W Vercel → Settings → Git połącz to repozytorium, ustaw gałąź produkcyjną main i sprawdź następny commit.
+7. Vercel → Settings → Git: istniejący projekt połączony z repozytorium `dziurawiec77/cyfrowy-kombajn` po autoryzacji właściciela. Przy odtwarzaniu konfiguracji połącz tylko to repozytorium i sprawdź wdrożenie z main.
 8. Po powiązaniu Git przetestuj bramkę i bezpośrednie zasoby w nowym wdrożeniu. CI `ci.yml` jedynie testuje aplikację, nie publikuje GitHub Pages. Stan i wyniki: `PROJECT_STATE.md` i `RAPORT-TESTOW.md`.
