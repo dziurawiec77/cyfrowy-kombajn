@@ -24,3 +24,4 @@
 - Zweryfikowano produkcyjne wdrożenie Vercel, wynik regresji 54/54. Wyłączono starą publikację i workflow GitHub Pages. Zachowano historię oraz publiczne źródła.
 
 - Po autoryzacji właściciela dołączono repozytorium do istniejącej integracji GitHub–Vercel i powiązano projekt.
+- Potwierdzono produkcyjne automatyczne wdrożenie z main: ff668ff, READY.

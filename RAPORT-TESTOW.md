@@ -41,5 +41,12 @@
 - Włączono limit IP Vercel WAF, 20 żądań POST logowania/600 s, oprócz limitu 5 błędów/10 minut w aplikacji. Liczniki lokalne instancji nie stanowią współdzielonej bazy danych; reguła WAF ogranicza próby także pomiędzy instancjami.
 - Poprzedni workflow GitHub Pages wyłączony ręcznie, produkcyjny adres GitHub Pages zwraca HTTP 404. Repozytorium zachowane.
 - Ograniczenia: testy axe to automatyczny audyt wybranych reguł, nie pełna certyfikacja WCAG. Testy nie obejmowały fizycznego telefonu. Prywatny wariant wymaga internetu; zamknięcie sesji nie usuwa zapisywanych lokalnie danych użytkownika. Kod repozytorium celowo pozostał publiczny.
-- Pełne automatyczne wdrożenia z GitHub: oczekują na potwierdzenie dostępu istniejącej integracji Vercel do tego repozytorium. Obecna produkcja została wdrożona bezpośrednio z GitHub i przetestowana.
+- Pierwsza produkcja została wdrożona bezpośrednio z GitHub i przetestowana. Następnie właściciel zatwierdził zakres uprawnień i skonfigurowano trwałe powiązanie z repozytorium.
 - Nowy workflow CI bez publikacji Pages: uruchomienie nr 48297002477, job 148278994176, status success. Testy 35/35, wariant publiczny i prywatny po 54/54, 114 widoków axe w każdym wariancie; w obu wykonano także rzeczywistą instalację i uruchomienie PWA przez Chromium w osobnym profilu. [Wynik CI](https://github.com/dziurawiec77/cyfrowy-kombajn/actions/runs/48297002477).
+
+## V1.1 — weryfikacja automatycznego wdrożenia
+
+- GitHub: commit `ff668ffb1cff91ccc3a1299bca6f6dfd4e42d086` z main uruchomił samoczynnie Vercel bez ręcznego deploya.
+- Vercel: `dpl_GpS1cn9vW7tRd2UJfx2uEJWbZ59u`, source=git, target=production, READY; domena produkcyjna przypisana.
+- Wynik budowania: 35/35, katalog publiczny pusty. Kontrola HTTP: bramka 200, skrypt bez sesji 401, stare Pages 404.
+- Ponowna pełna regresja Chromium na tym automatycznym wdrożeniu: 54/54, cztery szerokości, 114 widoków axe w obu motywach, bramka, PWA, sesja, blokada między kartami i ochrona offline — OK.
