@@ -1,12 +1,16 @@
 {
   "name": "cyfrowy-kombajn",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
     "build": "node build.mjs",
-    "dev": "python3 -m http.server 5173 --bind 127.0.0.1 --directory dist"
+    "dev": "python3 -m http.server 5173 --bind 127.0.0.1 --directory dist",
+    "build:vercel": "node build-vercel.mjs",
+    "dev:private": "node local-private.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

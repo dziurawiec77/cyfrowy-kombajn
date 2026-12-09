@@ -1,10 +1,8 @@
-# Odtworzenie Cyfrowego Kombajnu V1.0
+# Instruktaż odtworzenia V1.1
 
-1. Pobierz pliki z gałęzi `main` z [GitHuba](https://github.com/dziurawiec77/cyfrowy-kombajn) albo rozpakuj `CYFROWY-KOMBAJN-V1.0-KOMPLET.zip`.
-2. Rozpakowane archiwum sprawdź poleceniem `sha256sum -c SHA256SUMS.txt` w katalogu głównym. Manifest obejmuje kod, lokalne zasoby, licencje, raport i gotowy katalog `dist`.
-3. Dla gotowego katalogu `dist` uruchom `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist`. Otwórz http://127.0.0.1:5173/. Na Windows użyj `py -m http.server 5173 --bind 127.0.0.1 --directory dist`.
-4. Dla źródeł użyj Node.js 22+ i wykonaj `npm ci`, `npm test` i `npm run build`. Build nie pobiera bibliotek. Potem uruchom serwer dla nowego `dist`. Instrukcja testów Chromium jest w `README.md`.
-5. Do odtworzenia publicznej publikacji potrzebna jest gałąź `main` i konfiguracja GitHub Pages z opcją GitHub Actions w **Settings → Pages → Build and deployment → Source**. Workflow testuje i publikuje pliki z `dist`.
-6. Dane użytkownika importuje się z kopii JSON w ustawieniach aplikacji. Kopia źródeł nie zawiera prywatnych notatek, fiszek ani plików użytkownika.
-
-Stan wydania, wyniki testów i pochodzenie lokalnych danych są odpowiednio w `PROJECT_STATE.md`, `RAPORT-TESTOW.md` oraz `DANE-GEOGRAFICZNE.md`.
+1. Pobierz kompletne archiwum albo publiczny kod `main` z GitHub. Po rozpakowaniu sprawdź manifest: `sha256sum -c SHA256SUMS.txt`.
+2. Wymagane: Node.js 22+ i Python 3. W katalogu źródłowym wykonaj `npm ci`, `npm test`, `npm run build`, `npm run dev`. Publiczna wersja działa na http://127.0.0.1:5173/.
+3. Wariant Vercel: `npm run build:vercel`. Projekt Vercel ustaw na Other, build zgodny z vercel.json i gałąź main. Dwie zmienne typu Secret, `KOMBAJN_PASSWORD` i `KOMBAJN_SESSION_SECRET`, dodaj na produkcji i preview. Nie zapisuj ich w kodzie, archiwum ani w pliku .env dołączanym do repozytorium.
+4. Lokalny wariant prywatny można testować z tymczasowymi, dowolnymi wartościami obu zmiennych i poleceniem `npm run dev:private` na http://127.0.0.1:5174/. Sekret podpisu powinien mieć co najmniej 32 znaki.
+5. Test przeglądarkowy: zainstaluj Playwright 1.62.0 i Chromium, uruchom `python browser-test.py ADRES/` dla publicznej wersji albo z flagą `--private` i ustawioną w środowisku testowym zmienną `KOMBAJN_TEST_PASSWORD` dla prywatnej wersji.
+6. Po sprawdzeniu produkcyjnej bramki, zasobów i odblokowania wyłącz GitHub Pages i workflow publikacji Pages. Stan połączenia oraz raport są w `PROJECT_STATE.md` i `RAPORT-TESTOW.md`.

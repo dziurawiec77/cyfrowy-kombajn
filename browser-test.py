@@ -16,6 +16,8 @@ from playwright.sync_api import sync_playwright, expect
 parser = argparse.ArgumentParser()
 parser.add_argument("url")
 parser.add_argument("--chromium")
+parser.add_argument("--private", action="store_true", help="Test bramki i trybu prywatnego; hasło testowe z KOMBAJN_TEST_PASSWORD.")
+parser.add_argument("--theme", choices=["light", "dark"], default="light")
 parser.add_argument("--proxy", action="store_true", help="Użyj HTTPS_PROXY dla testu pod publicznym adresem.")
 args = parser.parse_args()
 base = args.url.rstrip("/") + "/"
@@ -72,12 +74,50 @@ with sync_playwright() as pw:
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     page.on("request", lambda request: external.append(request.url) if request.url.startswith("http") and not request.url.startswith(base) else None)
     page.goto(base)
+    # Przy testach prywatnych nigdy nie odczytujemy ani nie wypisujemy hasła z serwera.
+    def login(page, check_gate=False):
+        if check_gate:
+            expect(page.get_by_text("Prywatna strefa Maxi", exact=True)).to_be_visible()
+            expect(page.locator(".tool-card")).to_have_count(0)
+            for path in ["app.js", "catalog.js", "style.css", "sw.js", "manifest.webmanifest", "pdf.min.mjs", "icon-192.png", "pdf-assets/wasm/openjpeg.wasm"]:
+                response = page.context.request.get(base + path)
+                assert response.status == 401, (path, response.status)
+                assert "no-store" in response.headers["cache-control"]
+            gate_axe = Path(__file__).with_name("audit-axe.min.js").read_text(encoding="utf-8")
+            for theme in ["light", "dark"]:
+                page.get_by_role("button", name="Motyw " + ("jasny" if theme == "light" else "ciemny"), exact=True).click()
+                expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.evaluate(gate_axe)
+                assert page.evaluate("async () => (await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>v.id)") == []
+            page.get_by_label("Pokaż hasło").check()
+            expect(page.locator("#password")).to_have_attribute("type", "text")
+            page.get_by_label("Pokaż hasło").uncheck()
+            expect(page.locator("#password")).to_have_attribute("type", "password")
+        page.locator("#password").fill(os.environ["KOMBAJN_TEST_PASSWORD"])
+        page.locator("#password").press("Enter")
+        expect(page.get_by_role("searchbox")).to_be_visible(timeout=30000)
+    if args.private:
+        login(page, True)
+        assert page.evaluate("fetch('/session', {cache:'no-store'}).then(r=>r.status)") == 204
     expect(page.get_by_role("heading", name=re.compile("Cyfrowy"))).to_be_visible()
     expect(page.get_by_role("searchbox")).to_be_visible()
     expect(page.locator(".tool-card")).to_have_count(54)
     expect(page.locator(".filters [data-category]")).to_have_count(8)
     slugs = page.locator(".tool-card h3 a").evaluate_all("links => links.map(link => link.hash)")
     assert len(set(slugs)) == 54
+    assert page.evaluate("!Array.from(document.querySelector('main').childNodes).some(n=>n.nodeType===3 && ['null','undefined','false'].includes(n.textContent.trim()))")
+    # Ikony zmieniają motyw, a wybór systemowy podąża za ustawieniem przeglądarki.
+    page.get_by_role("button", name="Motyw systemowy", exact=True).click()
+    page.emulate_media(color_scheme="dark")
+    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "dark"
+    page.emulate_media(color_scheme="light")
+    assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "light"
+    page.get_by_role("button", name="Motyw " + ("jasny" if args.theme=="light" else "ciemny"), exact=True).click()
+    expect(page.locator("html")).to_have_attribute("data-theme", args.theme)
+    page.reload()
+    expect(page.locator("html")).to_have_attribute("data-theme", args.theme)
+    expect(page.locator(".tool-card")).to_have_count(54)
     for width in [320, 768, 1366, 390]:
         page.set_viewport_size({"width":width, "height":844})
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
@@ -554,53 +594,94 @@ with sync_playwright() as pw:
 
     page.evaluate("navigator.serviceWorker.ready")
     page.wait_for_function("navigator.serviceWorker.controller !== null")
-    manifest = context.request.get(base + "manifest.webmanifest")
-    assert manifest.ok and manifest.json()["scope"] == "./"
-    for entry in manifest.json()["icons"]:
-        assert context.request.get(base + entry["src"]).ok
+    manifest = page.evaluate("async url => {const r=await fetch(url,{cache:'no-store'});return {ok:r.ok,data:await r.json(),cache:r.headers.get('cache-control')}}", base+"manifest.webmanifest")
+    assert manifest["ok"] and manifest["data"]["scope"] == "./"
+    for entry in manifest["data"]["icons"]:
+        assert page.evaluate("url=>fetch(url,{cache:'no-store'}).then(r=>r.ok)", base+entry["src"])
     cdp = context.new_cdp_session(page)
     installability = cdp.send("Page.getInstallabilityErrors")
     assert installability["installabilityErrors"] == [], installability
-    assert manifest.json()["display"] == "standalone"
+    assert manifest["data"]["display"] == "standalone"
     parsed_manifest = cdp.send("Page.getAppManifest")["manifest"]
     assert parsed_manifest["id"] == parsed_manifest["startUrl"] == base
     assert parsed_manifest["scope"] == base
-    page.get_by_role("button", name="Pobierz wszystkie narzędzia do pracy offline").click()
-    expect(page.get_by_text("Wszystkie narzędzia są dostępne offline.")).to_be_visible(timeout=90000)
-    context.set_offline(True)
-    tool("notatnik")
-    page.reload()
-    expect(page.get_by_label("Twoja notatka")).to_have_value("Próba ą")
-    tool("markdown")
-    page.get_by_label("Tekst Markdown").fill("# Offline")
-    page.get_by_role("button", name="Konwertuj i pokaż").click()
-    expect(page.frame_locator("iframe").get_by_role("heading", name="Offline")).to_be_visible()
-    tool("pdfobrazy")
-    page.get_by_label("Plik PDF").set_input_files(second_pdf)
-    page.get_by_label("Rozdzielczość (dpi)").fill("72")
-    page.get_by_role("button", name="Konwertuj strony na obrazy").click()
-    expect(page.get_by_role("button", name="Pobierz strona-1.png")).to_be_visible()
-    assert errors == [], errors
-    assert external == [], external
-    context.set_offline(False)
+    if not args.private:
+        page.get_by_role("button", name="Pobierz wszystkie narzędzia do pracy offline").click()
+        expect(page.get_by_text("Wszystkie narzędzia są dostępne offline.")).to_be_visible(timeout=90000)
+        context.set_offline(True)
+        tool("notatnik")
+        page.reload()
+        expect(page.get_by_label("Twoja notatka")).to_have_value("Próba ą")
+        tool("markdown")
+        page.get_by_label("Tekst Markdown").fill("# Offline")
+        page.get_by_role("button", name="Konwertuj i pokaż").click()
+        expect(page.frame_locator("iframe").get_by_role("heading", name="Offline")).to_be_visible()
+        tool("pdfobrazy")
+        page.get_by_label("Plik PDF").set_input_files(second_pdf)
+        page.get_by_label("Rozdzielczość (dpi)").fill("72")
+        page.get_by_role("button", name="Konwertuj strony na obrazy").click()
+        expect(page.get_by_role("button", name="Pobierz strona-1.png")).to_be_visible()
+        assert errors == [], errors
+        assert external == [], external
+        context.set_offline(False)
+
+    else:
+        assert page.get_by_role("button", name="Pobierz wszystkie narzędzia do pracy offline").count() == 0
+        assert page.evaluate("caches.keys()") == []
+        assert "no-store" in manifest["cache"]
 
     # Audyt statycznie dostępnych formularzy we wszystkich narzędziach.
     axe = Path(__file__).with_name("audit-axe.min.js").read_text(encoding="utf-8")
     settings = {"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]}}
     violations = []
-    for location in ["#katalog", "#ulubione", "#ustawienia"] + slugs:
-        page.goto(base + location)
-        expect(page.locator("main h1")).to_be_visible()
-        if location.startswith("#narzedzie/"):
-            expect(page.locator(".workspace")).to_be_visible()
-            expect(page.get_by_text("Ładowanie narzędzia…", exact=True)).to_have_count(0)
-            expect(page.get_by_text("Ładowanie lokalnego zbioru…", exact=True)).to_have_count(0)
-        page.evaluate(axe)
-        result = page.evaluate("options => axe.run(options)", settings)
-        violations.extend((location, item["id"], [node["target"] for node in item["nodes"]]) for item in result["violations"])
+    for theme in ["light", "dark"]:
+        page.get_by_role("button", name="Motyw " + ("jasny" if theme == "light" else "ciemny"), exact=True).click()
+        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+        for location in ["#katalog", "#ulubione", "#ustawienia"] + slugs:
+            page.goto(base + location)
+            expect(page.locator("main h1")).to_be_visible()
+            if location.startswith("#narzedzie/"):
+                expect(page.locator(".workspace")).to_be_visible()
+                expect(page.get_by_text("Ładowanie narzędzia…", exact=True)).to_have_count(0)
+                expect(page.get_by_text("Ładowanie lokalnego zbioru…", exact=True)).to_have_count(0)
+            assert page.evaluate("!Array.from(document.querySelector('main').childNodes).some(n=>n.nodeType===3 && ['null','undefined','false'].includes(n.textContent.trim()))"), location
+            page.evaluate(axe)
+            result = page.evaluate("options => axe.run(options)", settings)
+            violations.extend((location, item["id"], [node["target"] for node in item["nodes"]]) for item in result["violations"])
     assert not violations, violations
+    assert not errors, errors
+    assert not external, external
+    if args.private:
+        # Zablokowanie w jednej karcie blokuje także inne karty i bezpośrednie adresy.
+        other = context.new_page()
+        other.goto(base)
+        expect(other.locator(".tool-card")).to_have_count(54)
+        page.bring_to_front()
+        page.get_by_role("button", name="Zablokuj aplikację").click()
+        expect(page.get_by_text("Prywatna strefa Maxi")).to_be_visible(timeout=30000)
+        other.bring_to_front()
+        expect(other.get_by_text("Prywatna strefa Maxi")).to_be_visible(timeout=30000)
+        expect(other.locator(".tool-card")).to_have_count(0, timeout=30000)
+        assert context.request.get(base+"app.js").status == 401
+        assert not any(c["name"] == "__Host-kombajn-session" for c in context.cookies())
+        page.bring_to_front()
+        login(page)
+        expect(page.locator(".tool-card")).to_have_count(54)
+        page.evaluate("navigator.serviceWorker.ready")
+        page.wait_for_function("navigator.serviceWorker.controller !== null")
+        context.set_offline(True)
+        expect(page.locator("main")).not_to_be_visible()
+        page.reload()
+        expect(page.get_by_text(re.compile("Aplikacja jest zablokowana"))).to_be_visible()
+        assert page.locator(".tool-card").count() == 0
+        context.set_offline(False)
+        page.goto(base)
+        expect(page.get_by_role("button", name="Zablokuj aplikację")).to_be_visible()
+        page.get_by_role("button", name="Zablokuj aplikację").click()
+        expect(page.get_by_text("Prywatna strefa Maxi")).to_be_visible()
     browser.close()
-    print("54/54 narzędzi w 7 kategoriach, 4 szerokości, 57 widoków axe, instalowalność PWA i offline: OK")
+    print("54/54, 4 szerokości, 114 widoków axe (jasny i ciemny), PWA, " +
+          ("bramka, sesja, blokada między kartami i ochrona offline: OK" if args.private else "tryb publiczny i offline: OK"))
 
     if os.environ.get("GITHUB_ACTIONS") == "true" and not args.chromium:
         # Pełny Chromium obsługuje instalację PWA. Profil jest jednorazowy.
@@ -609,6 +690,7 @@ with sync_playwright() as pw:
             try:
                 first_page = installed.pages[0]
                 first_page.goto(base)
+                if args.private: login(first_page)
                 first_page.evaluate("navigator.serviceWorker.ready")
                 first_page.wait_for_function("navigator.serviceWorker.controller !== null")
                 session = installed.new_cdp_session(first_page)

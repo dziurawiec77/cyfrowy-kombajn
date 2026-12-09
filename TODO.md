@@ -81,3 +81,10 @@
 - [x] Testy przeglądarkowe, dostępność, PWA i offline
 - [x] GitHub Actions i publiczne GitHub Pages
 - [x] Raport testów i przygotowanie źródeł do archiwum V1.0 z SHA-256
+
+## V1.1
+
+- [x] Katalog bez widocznych pustych wartości oraz przełącznik motywów.
+- [x] Prywatna funkcja Vercel, sesja, ograniczenie prób i mechanizm blokowania.
+- [ ] Kontrola produkcyjna, połączenie Git, wyłączenie Pages po sprawdzeniu Vercela.
+- [ ] Archiwum V1.1.

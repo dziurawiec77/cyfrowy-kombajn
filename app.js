@@ -1,13 +1,16 @@
 import { categories, tools } from './catalog.js';
 import { button, choice, download, el, report } from './ui.js';
 import { importData, loadData, saveData } from './store.js';
+import { applyTheme, currentTheme, themeControls } from './theme.js';
+import { lockApp, privateMode, startPrivateSession } from './private-session.js';
 
 const { value: startup, warning } = loadData();
-let state = startup;
+let state = { ...startup, theme: currentTheme(startup.theme) };
 let category = 'all';
 let query = '';
 let currentPage = '';
 let cleanup;
+let unlocked = false;
 let viewVersion = 0;
 let installEvent;
 let installButton;
@@ -41,9 +44,14 @@ function icon(name, className = '') {
 
 const safeSave = patch => {
   state = saveData({ ...state, ...patch });
-  document.documentElement.dataset.theme = state.theme;
+  applyTheme(state.theme);
 };
-document.documentElement.dataset.theme = state.theme;
+function chooseTheme(theme) {
+  try { safeSave({ theme }); }
+  catch { state = { ...state, theme }; applyTheme(theme); }
+}
+applyTheme(state.theme);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(state.theme, false));
 
 function renderHeader() {
   installButton = installEvent ? button('Zainstaluj', installApp, 'button quiet') : null;
@@ -53,7 +61,9 @@ function renderHeader() {
       el('a', { href: '#katalog', 'aria-current': currentPage === 'katalog' ? 'page' : null }, 'Narzędzia'),
       el('a', { href: '#ulubione', 'aria-current': currentPage === 'ulubione' ? 'page' : null }, 'Ulubione'),
       el('a', { href: '#ustawienia', 'aria-current': currentPage === 'ustawienia' ? 'page' : null }, 'Ustawienia'),
-      installButton)));
+      installButton),
+    el('div', { class: 'header-actions' }, themeControls(state.theme, chooseTheme),
+      privateMode && button('Zablokuj', () => lockApp(), 'button quiet lock-app', { 'aria-label': 'Zablokuj aplikację' }))));
 }
 function renderFooter() {
   footer.replaceChildren(el('div', { class: 'footer-inner' },
@@ -117,11 +127,11 @@ function renderCatalog() {
       el('p', {}, 'Polskie narzędzia w jednej aplikacji. Wybierz kategorię lub wyszukaj narzędzie.'),
       el('div', { class: 'search' }, icon('search'), input)),
     el('img', { class: 'hero-art', src: './kompozycja.svg', alt: '', width: 420, height: 320 }));
-  main.replaceChildren(intro, warning && report(warning),
+  main.replaceChildren(...[intro, warning ? report(warning) : null,
     recent.length ? el('section', { class: 'recent' }, el('h2', {}, 'Ostatnio używane'),
       el('div', { class: 'recent-links' }, recent.slice(0, 5).map(tool => el('a', { class: 'chip', href: `#narzedzie/${tool.id}` }, tool.label)))) : null,
     el('section', { class: 'directory', 'aria-labelledby': 'tool-list' },
-      el('div', { class: 'section-head' }, title, resultCount), tabs, cards));
+      el('div', { class: 'section-head' }, title, resultCount), tabs, cards)].filter(Boolean));
   populate();
 }
 function renderFavorites() {
@@ -196,8 +206,10 @@ function renderSettings() {
         download(JSON.stringify({ format: 'cyfrowy-kombajn', version: 1, data: state }, null, 2), 'cyfrowy-kombajn-dane.json', 'application/json'))),
       chooser, el('div', { class: 'actions' }, importButton), status,
       el('h2', {}, 'Instalacja i praca offline'),
-      el('p', {}, 'Jeśli przeglądarka obsługuje instalację, wybierz „Zainstaluj” w aplikacji lub wybierz instalację w menu przeglądarki. Możesz pobrać wszystkie moduły i lokalne dane z wyprzedzeniem.'),
-      'serviceWorker' in navigator && el('div', { class: 'actions' }, preload), offlineStatus)));
+      el('p', {}, privateMode
+        ? 'Możesz zainstalować aplikację z menu przeglądarki. Strefa prywatna wymaga połączenia z internetem, aby sprawdzać sesję. Narzędzia przetwarzają pliki lokalnie.'
+        : 'Jeśli przeglądarka obsługuje instalację, wybierz „Zainstaluj” w aplikacji lub wybierz instalację w menu przeglądarki. Możesz pobrać wszystkie moduły i lokalne dane z wyprzedzeniem.'),
+      !privateMode && 'serviceWorker' in navigator && el('div', { class: 'actions' }, preload), offlineStatus)));
 }
 
 async function renderTool(id, version) {
@@ -249,17 +261,17 @@ async function installApp() {
   await prompt.userChoice;
   renderHeader();
 }
-window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; renderHeader(); });
-window.addEventListener('appinstalled', () => { installEvent = null; renderHeader(); });
+window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; if (unlocked) renderHeader(); });
+window.addEventListener('appinstalled', () => { installEvent = null; if (unlocked) renderHeader(); });
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   main.focus();
 });
-window.addEventListener('hashchange', () => route({ focus: true }));
-renderFooter();
-route();
+window.addEventListener('hashchange', () => { if (unlocked && (!privateMode || document.documentElement.dataset.session === 'ready')) route({ focus: true }); });
+unlocked = await startPrivateSession();
+if (unlocked) { renderFooter(); route(); }
 
-if ('serviceWorker' in navigator) {
+if (unlocked && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {
     footer.querySelector('.footer-inner').append(el('span', {}, 'Tryb offline jest niedostępny w tej sesji.'));
   });

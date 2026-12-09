@@ -26,3 +26,9 @@
 - W plikach PDF sprawdzono liczbę, rozmiar, obrót i ułożenie stron oraz odrzucenie aktywnego łącza w nowym dokumencie. Obraz PNG zweryfikowano przez odczyt sygnatury i wymiarów. ZIP sprawdzono niezależnym czytnikiem Python i testem CRC.
 - Sprawdzono podgląd Markdown, zakaz zdalnych zasobów, blokadę niebezpiecznych ścieżek ZIP, definicję identyfikatora oraz zakresu PWA, kompletne pobranie zasobów, odczyt offline notatki oraz konwersję Markdown i PDF w trybie offline.
 - Pełną instalację sprawdza osobny przebieg Chromium w GitHub Actions. Kontrola PWA na telefonie fizycznym i ręczny audyt z czytnikiem ekranu pozostają poza zakresem zweryfikowanym w tym raporcie.
+
+## V1.1 — regresja
+
+- 35/35 testów w Node.js: 31 wcześniejszych oraz 4 dla bramki, bezpośrednich zasobów, podpisu, czasu sesji, ograniczenia prób, rozdzielenia instancji i żądań cross-origin.
+- Test przeglądarkowy publicznego wariantu: 54/54 narzędzia, cztery szerokości, 114 widoków axe (po 57 w jasnym i ciemnym motywie), manifest, PWA i offline.
+- Prywatny wariant na lokalnym serwerze: 54/54 narzędzia, cztery szerokości, 114 widoków axe, bramka w dwóch motywach, Enter, pokazanie hasła, zapamiętanie motywu, PWA, blokada w wielu kartach, kontrola zasobów bez sesji i brak dostępu offline. Test używał wyłącznie sztucznych danych sesji. Weryfikacja produkcyjna nastąpi po publikacji.

@@ -1,8 +1,8 @@
-# Cyfrowy Kombajn V1.0
+# Cyfrowy Kombajn V1.1
 
 Statyczna aplikacja z 54 narzędziami po polsku, podzielonymi na 7 kategorii. Operacje na treści plików i danych odbywają się na urządzeniu użytkownika.
 
-[Otwórz aplikację](https://dziurawiec77.github.io/cyfrowy-kombajn/) · [Stan projektu](PROJECT_STATE.md) · [Lista prac](TODO.md) · [Wznowienie](RESUME.md) · [Przybornik](https://dziurawiec77.github.io/przybornik/)
+[Stan wdrożenia](PROJECT_STATE.md) · [Lista prac](TODO.md) · [Wznowienie](RESUME.md) · [Przybornik](https://dziurawiec77.github.io/przybornik/)
 
 ## Uruchomienie lokalne
 
@@ -15,11 +15,11 @@ npm run build
 npm run dev
 ```
 
-Otwórz http://127.0.0.1:5173/. Na GitHub Pages ta sama aplikacja korzysta z podkatalogu projektu.
+Otwórz http://127.0.0.1:5173/. Ta kompilacja jest publiczną wersją kodu, którą można uruchomić bez prywatnego hasła właściciela.
 
 ## Dane i praca offline
 
-Aplikacja przechowuje ustawienia, ulubione, historię i notatki w przeglądarce. W ustawieniach można pobrać i przywrócić kopię JSON. Po pierwszej wizycie katalog jest dostępny offline. Odwiedź narzędzie i wykonaj w nim operację online, aby zapisać potrzebne pliki. W ustawieniach przycisk „Pobierz wszystkie narzędzia do pracy offline” pobiera cały pakiet w jednej operacji. Po pełnym pobraniu można wejść do każdego modułu bez internetu.
+Aplikacja przechowuje ustawienia, ulubione, historię i notatki w przeglądarce. W ustawieniach można pobrać i przywrócić kopię JSON. W publicznej kompilacji po pierwszej wizycie katalog jest dostępny offline. Odwiedź narzędzie i wykonaj w nim operację online, aby zapisać potrzebne pliki. W ustawieniach przycisk „Pobierz wszystkie narzędzia do pracy offline” pobiera cały pakiet w jednej operacji. Po pełnym pobraniu można wejść do każdego modułu bez internetu. W prywatnym wdrożeniu Vercel wszystkie zasoby są dostarczane po sprawdzeniu sesji. Tryb prywatny wymaga internetu i nie udostępnia funkcji pobierania zasobów offline.
 
 ## Biblioteki
 
@@ -38,13 +38,29 @@ Aplikacja przechowuje ustawienia, ulubione, historię i notatki w przeglądarce.
 ## Instalacja PWA i ograniczenia
 
 1. Otwórz aplikację przez HTTPS. W obsługiwanej przeglądarce użyj przycisku „Zainstaluj” lub instalacji w menu przeglądarki. Na iOS użyj Safari i opcji „Do ekranu początkowego” w menu udostępniania.
-2. Jeśli potrzebujesz pracy bez sieci, otwórz ustawienia, pobierz komplet zasobów i poczekaj na potwierdzenie.
+2. Prywatna aplikacja PWA wymaga połączenia z internetem. W lokalnej kompilacji publicznej możesz pobrać zasoby w ustawieniach.
 3. Eksport danych użytkownika znajdziesz w ustawieniach. Eksportuj kopię przed czyszczeniem danych witryny.
 4. Odwiedź formularz narzędzia, aby poznać limity jego plików. Podczas edycji PDF usuwane są akcje i interaktywne adnotacje. PDF do obrazów może odczytać dokument z hasłem. Rozpakowanie ZIP do katalogu jest dostępne w przeglądarkach obsługujących File System Access. Pozostałe obsługiwane przeglądarki umożliwiają pobieranie poszczególnych wpisów.
 5. Przy pierwszym uruchomieniu lokalnym uruchom serwer HTTP zgodnie z instrukcją, aby aktywować PWA i moduły. Przetwarzanie lokalne w statycznej aplikacji nie wymaga przesyłania plików na serwer.
 
 ## Testy i publikacja
 
-`npm test` wykonuje testy obliczeń i przetwarzania danych. Testy interfejsu uruchomisz poleceniami `python3 -m pip install playwright==1.62.0`, `python3 -m playwright install chromium` oraz `python3 browser-test.py http://127.0.0.1:5173/` przy działającym serwerze. W GitHub Actions przeglądarka sprawdza aplikację pod ścieżką projektu, po czym workflow publikuje przetestowaną wersję z `main`.
+`npm test` wykonuje testy obliczeń i przetwarzania danych. Testy interfejsu uruchomisz poleceniami `python3 -m pip install playwright==1.62.0`, `python3 -m playwright install chromium` oraz `python3 browser-test.py http://127.0.0.1:5173/` przy działającym serwerze. Vercel wykonuje testy jednostkowe przed budowaniem bramki i plików prywatnych. Stan połączenia z GitHubem i przepięcia hostingu opisuje PROJECT_STATE.md.
 
 [Raport testów](RAPORT-TESTOW.md)
+
+
+## Prywatna wersja Vercel
+
+W projekcie Vercel ustaw dwie zmienne typu Secret dla produkcji i podglądów:
+
+- `KOMBAJN_PASSWORD` — hasło właściciela, podane poza repozytorium.
+- `KOMBAJN_SESSION_SECRET` — losowy sekret co najmniej 32 znaków (np. 48 losowych bajtów zapisanych w Base64URL).
+
+`npm run build:vercel` tworzy Build Output API z jedną funkcją Node.js. Katalog publicznych plików jest pusty. Funkcja sprawdza sesję przy każdym żądaniu zasobu, w tym skryptów, manifestu i fontów. Weryfikacja hasła odbywa się po stronie serwera. Brak zmiennych zamyka aplikację.
+
+Ciasteczko sesyjne ma podpis HMAC, flagi Secure, HttpOnly i SameSite=Strict. Wygasa po zamknięciu sesji przeglądarki lub po maksymalnie 12 godzinach. Pięć nieudanych prób powoduje blokadę na 10 minut. Licznik w aplikacji wykorzystuje podpisane ciasteczko i pamięć instancji; dodatkowy limit IP w Vercel WAF obejmuje żądania logowania na całej platformie. Do lokalnych testów używaj osobnych, tymczasowych danych zamiast sekretów produkcyjnych.
+
+Przycisk „Zablokuj aplikację” usuwa ciasteczko sesji, wywołuje blokadę w otwartych kartach i usuwa cache projektu. Prywatny Service Worker nie zapisuje żadnych odpowiedzi. Kod jest nadal dostępny publicznie w repozytorium. Dane lokalne przeglądarki pozostają zapisane po blokadzie; ich eksport/import jest możliwy w ustawieniach aplikacji.
+
+Aby przenieść dane z poprzedniego adresu na nowy, wyeksportuj kopię JSON na poprzedniej domenie i przywróć ją po odblokowaniu nowej aplikacji. Przeglądarki oddzielają pamięć lokalną poszczególnych domen.

@@ -150,3 +150,18 @@ details summary { cursor: pointer; font-weight: 650; color: var(--accent); }
 .ordered-files li { padding: .5rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
 .ordered-files .actions { margin-top: .35rem; }
 table td { word-break: normal; }
+
+.header-actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; margin-inline-start: auto }
+.theme-switch { display: inline-flex; gap: .15rem; align-items: center; border: 1px solid var(--line); border-radius: .8rem; padding: .15rem; background: var(--bg) }
+.theme-option { min-width: 40px; min-height: 40px; display: inline-grid; place-items: center; border: 1px solid transparent; border-radius: .55rem; color: var(--muted); background: transparent; padding: .35rem }
+.theme-option svg { inline-size: 1.3rem; block-size: 1.3rem }
+.theme-option[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent) }
+.theme-option:not([aria-pressed="true"]):hover { background: var(--chip); color: var(--text) }
+.lock-app { min-height: 44px }
+@media (max-width: 740px) {
+  .header-actions { margin-inline-start: 0; flex: 0 1 auto }
+  .header-inner { flex-wrap: wrap }
+}
+#private-curtain { display: none; padding: 2rem; margin: auto; max-width: 32rem; text-align: center; color: var(--text) }
+:root[data-private="true"][data-session="checking"] #private-curtain { display: block }
+:root[data-private="true"][data-session="checking"] :is(#head,#tresc,#footer,.skip) { display: none }

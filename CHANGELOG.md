@@ -13,3 +13,10 @@
 
 - Ukończono 54 narzędzia w siedmiu kategoriach. Dodano narzędzia PDF, ZIP i SHA-256 oraz pobieranie całego pakietu do pracy offline.
 - Ustalono identyfikator PWA zgodny z adresem początkowym projektu, aby instalacja była rozpoznawana w podkatalogu GitHub Pages.
+
+## V1.1 — 9 grudnia 2026 r.
+
+- Usunięto surowe puste wartości w renderCatalog(), dzięki czemu katalog nie pokazuje napisu „null”.
+- Dodano nagłówkowe ikony motywów i wspólny mechanizm preferencji.
+- Dodano prywatną kompilację Vercel, bramkę serwerową, podpisaną sesję, limit prób i blokadę kart.
+- Rozdzielono publiczną, samodzielną kompilację offline od prywatnego wariantu z sieciowym Service Workerem.

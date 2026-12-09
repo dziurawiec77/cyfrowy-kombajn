@@ -6,12 +6,13 @@ import { execFileSync } from 'node:child_process';
 import { unzipSync } from './vendor-fflate.mjs';
 
 const root = fileURLToPath(new URL('./', import.meta.url));
+const privateBuild = process.argv.includes('--private');
 const out = join(root, 'dist');
 const essential = [
   'index.html', 'manifest.webmanifest', 'style.css', 'icon.svg', 'kompozycja.svg',
-  'icon-192.png', 'icon-512.png', 'maskable-512.png', 'app.js', 'catalog.js', 'ui.js', 'store.js'
+  'icon-192.png', 'icon-512.png', 'maskable-512.png', 'app.js', 'catalog.js', 'ui.js', 'store.js', 'theme.js', 'private-session.js'
 ];
-const excluded = new Set(['build.mjs', 'sw-template.js', 'package.json', 'package-lock.json', 'audit-axe.min.js']);
+const excluded = new Set(['build.mjs', 'sw-template.js', 'package.json', 'package-lock.json', 'audit-axe.min.js', 'private-server.mjs', 'gate-template.mjs', 'build-vercel.mjs', 'private-sw-template.js', 'local-private.mjs', 'vercel.json']);
 const assets = (await readdir(root, { withFileTypes: true }))
   .filter(entry => entry.isFile() && !excluded.has(entry.name) && !entry.name.includes('.test.') &&
     /\.(?:html|css|m?js|webmanifest|svg|png|wasm|bcmap|pfb|ttf|bin|json)$/.test(entry.name)).map(entry => entry.name).sort();
@@ -35,9 +36,19 @@ for (const [name, bytes] of Object.entries(unzipSync(pdfArchive))) {
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, bytes);
 }
+if (privateBuild) {
+  const html = (await readFile(join(out, 'index.html'), 'utf8'))
+    .replace('<html lang="pl">', '<html lang="pl" data-private="true" data-session="checking">')
+    .replace('rel="manifest"', 'rel="manifest" crossorigin="use-credentials"')
+    .replace('<body>', '<body><div id="private-curtain" role="region" aria-label="Stan sesji"><p>Sprawdzanie sesji…</p></div>');
+  await writeFile(join(out, 'index.html'), html);
+  hash.update(html);
+}
 const version = hash.digest('hex').slice(0, 16);
 const worker = await readFile(join(root, 'sw-template.js'), 'utf8');
-await writeFile(join(out, 'sw.js'), worker.replace("'__VERSION__'", JSON.stringify(version))
+await writeFile(join(out, 'sw.js'), privateBuild
+  ? await readFile(join(root, 'private-sw-template.js'), 'utf8')
+  : worker.replace("'__VERSION__'", JSON.stringify(version))
   .replace("'__ESSENTIAL__'", JSON.stringify(['./', ...essential.map(name => './' + name)]))
   .replace("'__OFFLINE__'", JSON.stringify(offline)));
 await writeFile(join(out, '.nojekyll'), '');
