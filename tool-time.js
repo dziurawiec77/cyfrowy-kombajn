@@ -40,7 +40,7 @@ function zegar(root) {
   const [minLabel, min] = field('Minuty', { type: 'number', min: 0, max: 1440, value: 5 });
   const [secLabel, sec] = field('Sekundy', { type: 'number', min: 0, max: 59, value: 0 });
   const durationInputs = el('div', { class: 'split', hidden: true }, minLabel, secLabel);
-  const face = el('output', { class: 'clock-display', 'aria-label': 'Aktualny czas' });
+  const face = el('output', { class: 'clock-display', 'aria-live': 'off', 'aria-label': 'Aktualny czas' });
   const feedback = report();
   let interval;
   let lastStarted = 0;
@@ -117,7 +117,7 @@ function odliczanie(root) {
     clearInterval(interval);
     const date = new Date(input.value);
     if (!input.value || Number.isNaN(+date)) throw new Error('Wybierz poprawną datę i godzinę.');
-    const face = el('output', { class: 'clock-display', 'aria-label': 'Pozostały czas' });
+    const face = el('output', { class: 'clock-display', 'aria-live': 'off', 'aria-label': 'Pozostały czas' });
     const status = report();
     const update = () => {
       const remaining = +date - Date.now();

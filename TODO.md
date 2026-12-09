@@ -1,14 +1,14 @@
-# Lista prac i testów
+# Zakres i kryteria wydania
 
 ## Pliki i dokumenty (7)
 
-- [ ] Łączenie PDF
-- [ ] Dzielenie PDF i wyodrębnianie stron
-- [ ] Obracanie i zmiana kolejności stron PDF
-- [ ] Zdjęcia do PDF
-- [ ] PDF na obrazy
-- [ ] Tworzenie i rozpakowywanie ZIP
-- [ ] Sumy SHA-256
+- [x] Łączenie PDF
+- [x] Dzielenie PDF i wyodrębnianie stron
+- [x] Obracanie i zmiana kolejności stron PDF
+- [x] Zdjęcia do PDF
+- [x] PDF na obrazy
+- [x] Tworzenie i rozpakowywanie ZIP
+- [x] Sumy SHA-256
 
 ## Obrazy i grafika (7)
 
@@ -77,7 +77,7 @@
 
 ## Wydanie
 
-- [ ] Wyszukiwanie, ulubione, ostatnio używane, 3 motywy, kopia danych
-- [ ] Testy przeglądarkowe, dostępność, PWA i offline
+- [x] Wyszukiwanie, ulubione, ostatnio używane, 3 motywy, kopia danych
+- [x] Testy przeglądarkowe, dostępność, PWA i offline
 - [x] GitHub Actions i publiczne GitHub Pages
-- [ ] Raport testów i archiwum V1.0 z SHA-256
+- [x] Raport testów i przygotowanie źródeł do archiwum V1.0 z SHA-256

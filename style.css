@@ -146,3 +146,7 @@ details summary { cursor: pointer; font-weight: 650; color: var(--accent); }
 .palette-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .6rem; }
 .palette-card { display: grid; gap: .35rem; }
 .swatch { display: block; width: 100%; min-width: 5rem; height: 3.2rem; border: 1px solid var(--line); border-radius: .55rem; }
+.ordered-files { padding-left: 1.65rem; margin-block: 0; }
+.ordered-files li { padding: .5rem 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.ordered-files .actions { margin-top: .35rem; }
+table td { word-break: normal; }

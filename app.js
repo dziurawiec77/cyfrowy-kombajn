@@ -133,6 +133,36 @@ function renderFavorites() {
   main.replaceChildren(el('section', { class: 'page' }, el('h1', { tabindex: '-1' }, 'Ulubione'),
     selected.length ? grid : el('p', { class: 'empty' }, 'Wybierz gwiazdkę przy narzędziu, aby dodać je do tej listy.')));
 }
+function preloadOffline(status, control) {
+  const worker = navigator.serviceWorker?.controller;
+  if (!worker) {
+    status.textContent = 'Poczekaj na uruchomienie trybu offline i spróbuj ponownie.';
+    return;
+  }
+  const channel = new MessageChannel();
+  control.disabled = true;
+  status.textContent = 'Pobieranie zasobów do pracy offline…';
+  let lastPercent = -1;
+  function end(message) {
+    clearTimeout(timer);
+    control.disabled = false;
+    status.textContent = message;
+    channel.port1.close();
+  }
+  const timer = setTimeout(() => end('Pobieranie trwa dłużej. Po sprawdzeniu połączenia możesz wznowić pobieranie.'), 120_000);
+  channel.port1.onmessage = ({ data }) => {
+    if (data.done) end('Wszystkie narzędzia są dostępne offline.');
+    else if (data.error) end(data.error);
+    else {
+      const percent = Math.floor(data.progress / data.total * 10) * 10;
+      if (percent !== lastPercent) {
+        status.textContent = `Pobieranie zasobów: ${percent}%.`;
+        lastPercent = percent;
+      }
+    }
+  };
+  worker.postMessage({ type: 'preload' }, [channel.port2]);
+}
 function renderSettings() {
   const [themeLabel, theme] = choice('Motyw', [['system', 'Zgodny z systemem'], ['light', 'Jasny'], ['dark', 'Ciemny']]);
   theme.value = state.theme;
@@ -157,6 +187,8 @@ function renderSettings() {
       status.textContent = error instanceof SyntaxError ? 'Plik nie jest poprawnym JSON-em.' : error.message;
     }
   });
+  const offlineStatus = report();
+  const preload = button('Pobierz wszystkie narzędzia do pracy offline', event => preloadOffline(offlineStatus, event.currentTarget));
   main.replaceChildren(el('section', { class: 'page narrow' }, el('h1', {}, 'Ustawienia'),
     el('div', { class: 'workspace' }, themeLabel, el('h2', {}, 'Kopia danych'),
       el('p', {}, 'Kopia obejmuje ustawienia, ulubione, historię narzędzi, notatkę, zadania i fiszki zapisane w tej przeglądarce.'),
@@ -164,7 +196,8 @@ function renderSettings() {
         download(JSON.stringify({ format: 'cyfrowy-kombajn', version: 1, data: state }, null, 2), 'cyfrowy-kombajn-dane.json', 'application/json'))),
       chooser, el('div', { class: 'actions' }, importButton), status,
       el('h2', {}, 'Instalacja i praca offline'),
-      el('p', {}, 'Jeśli przeglądarka obsługuje instalację, wybierz „Zainstaluj” w aplikacji lub wybierz instalację w menu przeglądarki. Po zapisaniu zasobów przez przeglądarkę narzędzia działają także bez internetu.'))));
+      el('p', {}, 'Jeśli przeglądarka obsługuje instalację, wybierz „Zainstaluj” w aplikacji lub wybierz instalację w menu przeglądarki. Możesz pobrać wszystkie moduły i lokalne dane z wyprzedzeniem.'),
+      'serviceWorker' in navigator && el('div', { class: 'actions' }, preload), offlineStatus)));
 }
 
 async function renderTool(id, version) {
@@ -218,6 +251,10 @@ async function installApp() {
 }
 window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); installEvent = event; renderHeader(); });
 window.addEventListener('appinstalled', () => { installEvent = null; renderHeader(); });
+document.querySelector('.skip').addEventListener('click', event => {
+  event.preventDefault();
+  main.focus();
+});
 window.addEventListener('hashchange', () => route({ focus: true }));
 renderFooter();
 route();

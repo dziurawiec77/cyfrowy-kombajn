@@ -98,18 +98,30 @@ export function textResult(value, name = 'wynik.txt') {
     button('Pobierz plik', () => download(value, name))), feedback);
 }
 
-export function workerCall(url, payload) {
+export function workerCall(url, payload, timeout = 60_000) {
   return new Promise((resolve, reject) => {
     const worker = new Worker(url, { type: 'module' });
-    worker.onmessage = ({ data }) => {
+    const timer = setTimeout(() => {
       worker.terminate();
+      reject(new Error('Przetwarzanie trwało zbyt długo. Spróbuj podzielić dane na mniejsze części.'));
+    }, timeout);
+    function stop() {
+      clearTimeout(timer);
+      worker.terminate();
+    }
+    worker.onmessage = ({ data }) => {
+      stop();
       if (data.error) reject(new Error(data.error));
       else resolve(data.value);
     };
     worker.onerror = () => {
-      worker.terminate();
+      stop();
       reject(new Error('Nie udało się uruchomić przetwarzania w tle.'));
     };
-    worker.postMessage(payload);
+    worker.onmessageerror = () => {
+      stop();
+      reject(new Error('Nie można odczytać wyniku przetwarzania w tle.'));
+    };
+    try { worker.postMessage(payload); } catch (error) { stop(); reject(error); }
   });
 }

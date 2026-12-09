@@ -1,9 +1,10 @@
-# Wznowienie prac
+# Odtworzenie Cyfrowego Kombajnu V1.0
 
-1. Pobierz aktualną gałąź `main` z https://github.com/dziurawiec77/cyfrowy-kombajn.
-2. Przeczytaj `PROJECT_STATE.md`, `TODO.md` i `CHANGELOG.md`.
-3. Katalog zawiera 47 sprawdzonych narzędzi z sześciu kategorii. Pozostało ukończenie i zweryfikowanie modułu plików, regresja oraz ZIP V1.0. Po odtworzeniu uruchom `npm ci`, `npm test` i `npm run build`. Wdróż ukończone moduły po testach.
-4. Używaj względnych ścieżek zasobów, aby obsłużyć podkatalog GitHub Pages. Własny cache PWA musi mieć prefiks projektu, ponieważ Przybornik korzysta z tego samego hosta.
-5. Przy wznawianiu wykonaj testy poprzedniego etapu, zachowaj istniejące dane i kontynuuj od kolejnej pozycji.
-6. Zapis integracji przez GitHub zwracał HTTP 403 dla nowego repozytorium. Konto `dziurawiec77` ma dostęp właściciela przez interfejs GitHub, gdzie powstała już gałąź `main`.
-7. Test w Chromium: zainstaluj Playwright, uruchom aplikację lokalnie w podkatalogu i wywołaj `python3 browser-test.py ADRES_APLIKACJI`. Opcja `--chromium` pozwala wskazać lokalną przeglądarkę.
+1. Pobierz pliki z gałęzi `main` z [GitHuba](https://github.com/dziurawiec77/cyfrowy-kombajn) albo rozpakuj `CYFROWY-KOMBAJN-V1.0-KOMPLET.zip`.
+2. Rozpakowane archiwum sprawdź poleceniem `sha256sum -c SHA256SUMS.txt` w katalogu głównym. Manifest obejmuje kod, lokalne zasoby, licencje, raport i gotowy katalog `dist`.
+3. Dla gotowego katalogu `dist` uruchom `python3 -m http.server 5173 --bind 127.0.0.1 --directory dist`. Otwórz http://127.0.0.1:5173/. Na Windows użyj `py -m http.server 5173 --bind 127.0.0.1 --directory dist`.
+4. Dla źródeł użyj Node.js 22+ i wykonaj `npm ci`, `npm test` i `npm run build`. Build nie pobiera bibliotek. Potem uruchom serwer dla nowego `dist`. Instrukcja testów Chromium jest w `README.md`.
+5. Do odtworzenia publicznej publikacji potrzebna jest gałąź `main` i konfiguracja GitHub Pages z opcją GitHub Actions w **Settings → Pages → Build and deployment → Source**. Workflow testuje i publikuje pliki z `dist`.
+6. Dane użytkownika importuje się z kopii JSON w ustawieniach aplikacji. Kopia źródeł nie zawiera prywatnych notatek, fiszek ani plików użytkownika.
+
+Stan wydania, wyniki testów i pochodzenie lokalnych danych są odpowiednio w `PROJECT_STATE.md`, `RAPORT-TESTOW.md` oraz `DANE-GEOGRAFICZNE.md`.

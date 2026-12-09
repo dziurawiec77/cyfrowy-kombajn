@@ -81,3 +81,12 @@ register('obrazy', () => import('./tool-image.js'), [
   ['kolory', 'Pobieranie kolorów z obrazu', 'Wybierz dowolny piksel i odczytaj jego kolor.']
 ]);
 
+register('pliki', () => import('./tool-files.js'), [
+  ['laczpdf', 'Łączenie PDF', 'Połącz dokumenty PDF w wybranej kolejności w jeden plik.'],
+  ['dzielpdf', 'Dzielenie PDF', 'Wyodrębnij wybrane strony do jednego PDF lub do osobnych plików.'],
+  ['obrocpdf', 'Obrót i kolejność stron PDF', 'Obróć zaznaczone strony i ułóż dokument na nowo.'],
+  ['fotopdf', 'Zdjęcia do PDF', 'Połącz zdjęcia JPG, PNG i WebP w wielostronicowy dokument.'],
+  ['pdfobrazy', 'PDF na obrazy', 'Zapisz wybrane strony jako obrazy PNG lub JPG.'],
+  ['zip', 'Archiwa ZIP', 'Utwórz archiwum i rozpakuj pliki z istniejącego ZIP-a.'],
+  ['sha256', 'Sumy SHA-256', 'Oblicz i porównaj sumy kontrolne plików.']
+]);

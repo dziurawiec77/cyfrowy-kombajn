@@ -1,17 +1,70 @@
 """Run against the production build on localhost or the verified Pages URL."""
 import argparse
 import base64
+import hashlib
+import json
+import os
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import struct
+import subprocess
+from zipfile import ZipFile, ZIP_DEFLATED
 import re
 from playwright.sync_api import sync_playwright, expect
 
 parser = argparse.ArgumentParser()
 parser.add_argument("url")
 parser.add_argument("--chromium")
+parser.add_argument("--proxy", action="store_true", help="Użyj HTTPS_PROXY dla testu pod publicznym adresem.")
 args = parser.parse_args()
 base = args.url.rstrip("/") + "/"
 
+def test_pdf(widths):
+    objects = [b"<< /Type /Catalog /Pages 2 0 R >>", b"", b"<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>"]
+    kids = []
+    annot = b"<< /Type /Annot /Subtype /Link /Rect [20 40 60 60] /A << /S /URI /URI (https://example.test/) >> >>"
+    for width in widths:
+        page_id = len(objects) + 1
+        kids.append(f"{page_id} 0 R")
+        mark = f"0.9 0.1 0.2 rg 0 0 {width} 192 re f BT /F1 14 Tf 10 20 Td (PDF Test {width}) Tj ET"
+        objects.extend([
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {width} 192] /Resources << /Font << /F1 3 0 R >> >> /Contents {page_id + 1} 0 R /Annots [{page_id + 2} 0 R] >>".encode(),
+            f"<< /Length {len(mark)} >>\nstream\n{mark}\nendstream".encode(),
+            annot,
+        ])
+    objects[1] = f"<< /Type /Pages /Count {len(widths)} /Kids [{' '.join(kids)}] >>".encode()
+    output = bytearray(b"%PDF-1.7\n%\xff\xff\xff\xff\n")
+    offsets = []
+    for index, obj in enumerate(objects, 1):
+        offsets.append(len(output))
+        output += f"{index} 0 obj\n".encode() + obj + b"\nendobj\n"
+    xref = len(output)
+    output += f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode()
+    for offset in offsets:
+        output += f"{offset:010d} 00000 n \n".encode()
+    output += f"trailer\n<< /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode()
+    return bytes(output)
+
+
+def inspect_pdf(path):
+    command = """
+        import { readFileSync } from 'node:fs';
+        import { PDFArray, PDFDocument, PDFName } from './vendor-pdf-lib.mjs';
+        const document = await PDFDocument.load(readFileSync(process.argv[1]));
+        console.log(JSON.stringify(document.getPages().map(page => ({
+          width: Math.round(page.getWidth()), height: Math.round(page.getHeight()), rotation: page.getRotation().angle,
+          annotations: page.node.lookupMaybe(PDFName.of('Annots'), PDFArray)?.size() ?? 0
+        }))));
+    """
+    result = subprocess.run(["node", "--input-type=module", "-e", command, path],
+        check=True, capture_output=True, text=True, cwd=Path(__file__).resolve().parent)
+    return json.loads(result.stdout)
+
+
 with sync_playwright() as pw:
-    browser = pw.chromium.launch(executable_path=args.chromium or None)
+    proxy = {"server": os.environ["HTTPS_PROXY"]} if args.proxy else None
+    browser = pw.chromium.launch(executable_path=args.chromium or None, proxy=proxy)
     context = browser.new_context(viewport={"width": 390, "height": 844}, accept_downloads=True)
     page = context.new_page()
     errors = []
@@ -21,6 +74,17 @@ with sync_playwright() as pw:
     page.goto(base)
     expect(page.get_by_role("heading", name=re.compile("Cyfrowy"))).to_be_visible()
     expect(page.get_by_role("searchbox")).to_be_visible()
+    expect(page.locator(".tool-card")).to_have_count(54)
+    expect(page.locator(".filters [data-category]")).to_have_count(8)
+    slugs = page.locator(".tool-card h3 a").evaluate_all("links => links.map(link => link.hash)")
+    assert len(set(slugs)) == 54
+    for width in [320, 768, 1366, 390]:
+        page.set_viewport_size({"width":width, "height":844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
+    page.keyboard.press("Tab")
+    expect(page.get_by_role("link", name="Przejdź do treści")).to_be_focused()
+    page.keyboard.press("Enter")
+    expect(page.locator("main")).to_be_focused()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.get_by_role("searchbox").fill("wielkosc liter")
     expect(page.locator(".tool-card")).to_have_count(1)
@@ -389,6 +453,94 @@ with sync_playwright() as pw:
     page.get_by_role("button", name="Pobierz kolor piksela").click()
     expect(page.get_by_text(re.compile("poprawne współrzędne"))).to_be_visible()
 
+    first_pdf = {"name": "pierwszy.pdf", "mimeType": "application/pdf", "buffer": test_pdf([256, 200])}
+    second_pdf = {"name": "drugi.pdf", "mimeType": "application/pdf", "buffer": test_pdf([350])}
+
+    tool("laczpdf")
+    page.get_by_label("Pliki PDF do połączenia").set_input_files([first_pdf, second_pdf])
+    page.get_by_role("button", name="drugi.pdf: przesuń w górę").click()
+    page.get_by_role("button", name="Połącz PDF").click()
+    with page.expect_download() as merged:
+        page.get_by_role("button", name="Pobierz PDF").click()
+    merged_pages = inspect_pdf(merged.value.path())
+    assert [p["width"] for p in merged_pages] == [350, 256, 200]
+    assert all(p["annotations"] == 0 for p in merged_pages)
+
+    tool("dzielpdf")
+    page.get_by_label("Plik PDF", exact=True).set_input_files(first_pdf)
+    expect(page.get_by_text("Liczba stron: 2.")).to_be_visible()
+    page.get_by_label("Strony lub zakresy").fill("2")
+    page.get_by_role("button", name="Wyodrębnij strony").click()
+    with page.expect_download() as split:
+        page.get_by_role("button", name="Pobierz PDF").click()
+    assert [p["width"] for p in inspect_pdf(split.value.path())] == [200]
+    page.get_by_label("Wynik", exact=True).select_option("each")
+    page.get_by_label("Strony lub zakresy").clear()
+    page.get_by_role("button", name="Wyodrębnij strony").click()
+    with page.expect_download() as pages_zip:
+        page.get_by_role("button", name="Pobierz wszystkie jako ZIP").click()
+    with ZipFile(pages_zip.value.path()) as archive:
+        assert archive.namelist() == ["strona-1.pdf", "strona-2.pdf"]
+        assert archive.testzip() is None
+
+    tool("obrocpdf")
+    page.get_by_label("Plik PDF", exact=True).set_input_files(first_pdf)
+    page.get_by_label("Nowa kolejność wszystkich stron").fill("2,1")
+    page.get_by_label("Numery oryginalnych stron do obrotu").fill("2")
+    page.get_by_label("Obrót zgodnie z ruchem wskazówek zegara").select_option("90")
+    page.get_by_role("button", name="Zapisz ułożenie i obrót").click()
+    with page.expect_download() as rotated:
+        page.get_by_role("button", name="Pobierz PDF").click()
+    assert [(p["width"], p["rotation"]) for p in inspect_pdf(rotated.value.path())] == [(200, 90), (256, 0)]
+
+    tool("fotopdf")
+    page.get_by_label("Zdjęcia do PDF", exact=True).set_input_files([red, jpg])
+    page.get_by_role("button", name="Utwórz PDF ze zdjęć").click()
+    with page.expect_download() as photo_pdf:
+        page.get_by_role("button", name="Pobierz PDF").click()
+    assert len(inspect_pdf(photo_pdf.value.path())) == 2
+
+    tool("pdfobrazy")
+    page.get_by_label("Plik PDF").set_input_files(first_pdf)
+    page.get_by_label("Strony lub zakresy").fill("2")
+    page.get_by_label("Rozdzielczość (dpi)").fill("72")
+    page.get_by_role("button", name="Konwertuj strony na obrazy").click()
+    with page.expect_download() as raster:
+        page.get_by_role("button", name="Pobierz strona-2.png").click()
+    image = Path(raster.value.path()).read_bytes()
+    assert image[:8] == b"\x89PNG\r\n\x1a\n"
+    assert struct.unpack_from(">II", image, 16) == (200, 192)
+
+    tool("zip")
+    page.get_by_label("Pliki do archiwum").set_input_files([red, blue])
+    page.get_by_role("button", name="Utwórz archiwum ZIP", exact=True).click()
+    with page.expect_download() as zip_result:
+        page.get_by_role("button", name="Pobierz archiwum ZIP").click()
+    with ZipFile(zip_result.value.path()) as archive:
+        assert archive.testzip() is None
+        assert archive.read("niebieski.png") == blue["buffer"]
+    external_zip = BytesIO()
+    with ZipFile(external_zip, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("folder/żółć.txt", "Example metadata-free file")
+    page.get_by_label("Archiwum do rozpakowania").set_input_files({"name":"zestaw.zip", "mimeType":"application/zip", "buffer":external_zip.getvalue()})
+    page.get_by_role("button", name="Pokaż zawartość ZIP").click()
+    with page.expect_download() as extracted:
+        page.get_by_role("button", name="Pobierz folder/żółć.txt").click()
+    assert Path(extracted.value.path()).read_text() == "Example metadata-free file"
+    unsafe_zip = BytesIO()
+    with ZipFile(unsafe_zip, "w", ZIP_DEFLATED) as archive:
+        archive.writestr("../test.txt", "test")
+    page.get_by_label("Archiwum do rozpakowania").set_input_files({"name":"wadliwy.zip", "mimeType":"application/zip", "buffer":unsafe_zip.getvalue()})
+    page.get_by_role("button", name="Pokaż zawartość ZIP").click()
+    expect(page.get_by_text(re.compile("niebezpieczną lub nieobsługiwaną nazwę"))).to_be_visible()
+
+    tool("sha256")
+    page.get_by_label("Pliki do sprawdzenia").set_input_files([red, blue])
+    page.get_by_label("Oczekiwana suma SHA-256").fill(hashlib.sha256(red["buffer"]).hexdigest())
+    page.get_by_role("button", name="Oblicz SHA-256").click()
+    expect(page.get_by_role("row", name=re.compile(r"czerwony.png.*Zgodna"))).to_be_visible()
+    expect(page.get_by_role("row", name=re.compile(r"niebieski.png.*Różna"))).to_be_visible()
+
     page.get_by_role("link", name="Ustawienia", exact=True).click()
     page.get_by_label("Motyw", exact=True).select_option("dark")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
@@ -406,6 +558,15 @@ with sync_playwright() as pw:
     assert manifest.ok and manifest.json()["scope"] == "./"
     for entry in manifest.json()["icons"]:
         assert context.request.get(base + entry["src"]).ok
+    cdp = context.new_cdp_session(page)
+    installability = cdp.send("Page.getInstallabilityErrors")
+    assert installability["installabilityErrors"] == [], installability
+    assert manifest.json()["display"] == "standalone"
+    parsed_manifest = cdp.send("Page.getAppManifest")["manifest"]
+    assert parsed_manifest["id"] == parsed_manifest["startUrl"] == base
+    assert parsed_manifest["scope"] == base
+    page.get_by_role("button", name="Pobierz wszystkie narzędzia do pracy offline").click()
+    expect(page.get_by_text("Wszystkie narzędzia są dostępne offline.")).to_be_visible(timeout=90000)
     context.set_offline(True)
     tool("notatnik")
     page.reload()
@@ -414,7 +575,48 @@ with sync_playwright() as pw:
     page.get_by_label("Tekst Markdown").fill("# Offline")
     page.get_by_role("button", name="Konwertuj i pokaż").click()
     expect(page.frame_locator("iframe").get_by_role("heading", name="Offline")).to_be_visible()
+    tool("pdfobrazy")
+    page.get_by_label("Plik PDF").set_input_files(second_pdf)
+    page.get_by_label("Rozdzielczość (dpi)").fill("72")
+    page.get_by_role("button", name="Konwertuj strony na obrazy").click()
+    expect(page.get_by_role("button", name="Pobierz strona-1.png")).to_be_visible()
     assert errors == [], errors
     assert external == [], external
+    context.set_offline(False)
+
+    # Audyt statycznie dostępnych formularzy we wszystkich narzędziach.
+    axe = Path(__file__).with_name("audit-axe.min.js").read_text(encoding="utf-8")
+    settings = {"runOnly": {"type": "tag", "values": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"]}}
+    violations = []
+    for location in ["#katalog", "#ulubione", "#ustawienia"] + slugs:
+        page.goto(base + location)
+        expect(page.locator("main h1")).to_be_visible()
+        if location.startswith("#narzedzie/"):
+            expect(page.locator(".workspace")).to_be_visible()
+            expect(page.get_by_text("Ładowanie narzędzia…", exact=True)).to_have_count(0)
+            expect(page.get_by_text("Ładowanie lokalnego zbioru…", exact=True)).to_have_count(0)
+        page.evaluate(axe)
+        result = page.evaluate("options => axe.run(options)", settings)
+        violations.extend((location, item["id"], [node["target"] for node in item["nodes"]]) for item in result["violations"])
+    assert not violations, violations
     browser.close()
-    print("47/47 narzędzi w sześciu kategoriach; wspólny interfejs i offline: OK")
+    print("54/54 narzędzi w 7 kategoriach, 4 szerokości, 57 widoków axe, instalowalność PWA i offline: OK")
+
+    if os.environ.get("GITHUB_ACTIONS") == "true" and not args.chromium:
+        # Pełny Chromium obsługuje instalację PWA. Profil jest jednorazowy.
+        with TemporaryDirectory(prefix="kombajn-pwa-") as profile:
+            installed = pw.chromium.launch_persistent_context(profile, headless=True, channel="chromium")
+            try:
+                first_page = installed.pages[0]
+                first_page.goto(base)
+                first_page.evaluate("navigator.serviceWorker.ready")
+                first_page.wait_for_function("navigator.serviceWorker.controller !== null")
+                session = installed.new_cdp_session(first_page)
+                app_id = session.send("Page.getAppManifest")["manifest"]["id"]
+                session.send("PWA.install", {"manifestId": app_id, "installUrlOrBundleUrl": base})
+                session.send("PWA.getOsAppState", {"manifestId": app_id})
+                launched = session.send("PWA.launch", {"manifestId": app_id})
+                assert launched["targetId"]
+                print("Instalacja i uruchomienie PWA w osobnym profilu Chromium: OK")
+            finally:
+                installed.close()

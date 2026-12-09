@@ -1,11 +1,8 @@
 # Stan projektu Cyfrowy Kombajn
 
-Data punktu kontrolnego: 9 grudnia 2026 r.
-
-- Repozytorium: `dziurawiec77/cyfrowy-kombajn`, publiczne, domyślna gałąź `main`.
-- Docelowy adres: https://dziurawiec77.github.io/cyfrowy-kombajn/
-- Zakończone i zweryfikowane narzędzia: **47/54**. Zaliczone testy przeglądarkowe dla sześciu kategorii. Pozostała kategoria Pliki i dokumenty.
-- Porównano zakres z README Przybornika: usuwanie metadanych, kompresor obrazów, strefy czasowe, kalkulator naukowy, konwerter jednostek, generator haseł i Pomodoro stanowią odrębne funkcje.
-- Katalog, wyszukiwanie, ulubione, historia, motywy, kopia danych i zapisywanie odwiedzonych modułów offline działają lokalnie. Sprawdzono szerokość 390 px, przywracanie danych, operację Markdown bez sieci, manifest i blokadę niebezpiecznego HTML.
-- GitHub Pages ma ustawione źródło GitHub Actions. Pierwsze automatyczne wdrożenie przeszło testy i zakończyło się sukcesem. Docelowy adres odpowiedział HTTP 200.
-- Kryteria i kolejność prac w `TODO.md`. Stan wznowienia w `RESUME.md`.
+- Wydanie: **V1.0**, 9 grudnia 2026 r.
+- Repozytorium: [dziurawiec77/cyfrowy-kombajn](https://github.com/dziurawiec77/cyfrowy-kombajn), publiczna gałąź `main`.
+- Produkcja: [Cyfrowy Kombajn](https://dziurawiec77.github.io/cyfrowy-kombajn/). Konfiguracja GitHub Pages korzysta z GitHub Actions.
+- Zakończone i zweryfikowane narzędzia: **54/54**, siedem kategorii.
+- Katalog, wyszukiwanie, ulubione, historia, motywy, kopia danych i pobieranie zasobów offline działają w przeglądarce. Dane użytkownika i przetwarzane pliki pozostają na urządzeniu.
+- Wyniki testów: `RAPORT-TESTOW.md`. Źródła i definicje geograficzne: `DANE-GEOGRAFICZNE.md`. Odtworzenie: `RESUME.md`.

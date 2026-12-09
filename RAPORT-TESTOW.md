@@ -18,3 +18,11 @@
 - Lokalne testy Chromium: 47/47. Dodano rzeczywiste pliki graficzne PNG i JPG z metadanymi EXIF, test konwersji JPG i WebP, ograniczenia kadru, kolaż, znak wodny, palety i odczyt konkretnego piksela.
 - Zgodność obliczeń sprawdzono na wartościach odniesienia dla testu chi-kwadrat, kwantyli rozkładów i odległości geograficznej. Przetestowano kalkulatory w przeglądarce, import/eksport fiszek, bezpieczny CSV i zapis APA.
 - Drugie wdrożenie GitHub Actions nr 48196007866 zakończone sukcesem.
+
+## Wydanie V1.0
+
+- Node.js: **31/31** testów, w tym obliczenia statystyczne i geograficzne, zakresy stron PDF, strumieniowy SHA-256, CRC ZIP i walidacja ścieżek.
+- Chromium: **54/54** narzędzi przeszło przebieg z poziomu interfejsu. Sprawdzono cztery szerokości ekranu (320, 390, 768 i 1366 px), nawigację klawiaturą oraz 57 widoków z axe-core według automatycznych reguł WCAG 2.1 A/AA. W tych widokach automat nie wykrył naruszeń.
+- W plikach PDF sprawdzono liczbę, rozmiar, obrót i ułożenie stron oraz odrzucenie aktywnego łącza w nowym dokumencie. Obraz PNG zweryfikowano przez odczyt sygnatury i wymiarów. ZIP sprawdzono niezależnym czytnikiem Python i testem CRC.
+- Sprawdzono podgląd Markdown, zakaz zdalnych zasobów, blokadę niebezpiecznych ścieżek ZIP, definicję identyfikatora oraz zakresu PWA, kompletne pobranie zasobów, odczyt offline notatki oraz konwersję Markdown i PDF w trybie offline.
+- Pełną instalację sprawdza osobny przebieg Chromium w GitHub Actions. Kontrola PWA na telefonie fizycznym i ręczny audyt z czytnikiem ekranu pozostają poza zakresem zweryfikowanym w tym raporcie.
