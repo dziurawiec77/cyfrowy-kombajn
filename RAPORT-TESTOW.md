@@ -12,3 +12,9 @@
 - Testy jednostkowe: 16/16, w tym CIDR od /0 do /32, BigInt, Base64, polskie liczby i CSV, dni ustawowo wolne oraz przypadki roku przestępnego.
 - Testy z interfejsu Chromium: 25/25, w tym pobranie PNG z QR i odczyt tego samego pliku, 2 pliki CSV reprezentujące formaty logów sprzętowych (UTF-8 BOM, Windows-1252), eksport struktury i listy kontrolnej oraz przywrócenie oznaczenia zadania. Dane pomiarowe w plikach testowych są syntetyczne.
 - GitHub Actions, pierwsze uruchomienie nr 48194700506: sukces. Strona odpowiedziała HTTP 200.
+
+## Trzeci punkt kontrolny
+
+- Lokalne testy Chromium: 47/47. Dodano rzeczywiste pliki graficzne PNG i JPG z metadanymi EXIF, test konwersji JPG i WebP, ograniczenia kadru, kolaż, znak wodny, palety i odczyt konkretnego piksela.
+- Zgodność obliczeń sprawdzono na wartościach odniesienia dla testu chi-kwadrat, kwantyli rozkładów i odległości geograficznej. Przetestowano kalkulatory w przeglądarce, import/eksport fiszek, bezpieczny CSV i zapis APA.
+- Drugie wdrożenie GitHub Actions nr 48196007866 zakończone sukcesem.

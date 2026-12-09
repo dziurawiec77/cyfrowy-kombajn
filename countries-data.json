@@ -1,0 +1,5226 @@
+[
+ {
+  "name": "Aruba",
+  "alternate": "Aruba",
+  "alpha2": "AW",
+  "alpha3": "ABW",
+  "numeric": "533",
+  "capital": [
+   "Oranjestad"
+  ],
+  "tld": [
+   ".aw"
+  ],
+  "phone": [
+   "+297"
+  ],
+  "independent": false,
+  "population": 107995,
+  "area": 180
+ },
+ {
+  "name": "Afganistan",
+  "alternate": "Afghanistan",
+  "alpha2": "AF",
+  "alpha3": "AFG",
+  "numeric": "004",
+  "capital": [
+   "Kabul"
+  ],
+  "tld": [
+   ".af"
+  ],
+  "phone": [
+   "+93"
+  ],
+  "independent": true,
+  "population": 42647492,
+  "area": 652870
+ },
+ {
+  "name": "Angola",
+  "alternate": "Angola",
+  "alpha2": "AO",
+  "alpha3": "AGO",
+  "numeric": "024",
+  "capital": [
+   "Luanda"
+  ],
+  "tld": [
+   ".ao"
+  ],
+  "phone": [
+   "+244"
+  ],
+  "independent": true,
+  "population": 37885849,
+  "area": 1246700
+ },
+ {
+  "name": "Anguilla",
+  "alternate": "Anguilla",
+  "alpha2": "AI",
+  "alpha3": "AIA",
+  "numeric": "660",
+  "capital": [
+   "The Valley"
+  ],
+  "tld": [
+   ".ai"
+  ],
+  "phone": [
+   "+1264"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Wyspy Alandzkie",
+  "alternate": "Åland Islands",
+  "alpha2": "AX",
+  "alpha3": "ALA",
+  "numeric": "248",
+  "capital": [
+   "Mariehamn"
+  ],
+  "tld": [
+   ".ax"
+  ],
+  "phone": [
+   "+35818"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Albania",
+  "alternate": "Albania",
+  "alpha2": "AL",
+  "alpha3": "ALB",
+  "numeric": "008",
+  "capital": [
+   "Tirana"
+  ],
+  "tld": [
+   ".al"
+  ],
+  "phone": [
+   "+355"
+  ],
+  "independent": true,
+  "population": 2377128,
+  "area": 28750
+ },
+ {
+  "name": "Andora",
+  "alternate": "Andorra",
+  "alpha2": "AD",
+  "alpha3": "AND",
+  "numeric": "020",
+  "capital": [
+   "Andorra la Vella"
+  ],
+  "tld": [
+   ".ad"
+  ],
+  "phone": [
+   "+376"
+  ],
+  "independent": true,
+  "population": 81938,
+  "area": 468
+ },
+ {
+  "name": "Zjednoczone Emiraty Arabskie",
+  "alternate": "United Arab Emirates",
+  "alpha2": "AE",
+  "alpha3": "ARE",
+  "numeric": "784",
+  "capital": [
+   "Abu Zabi"
+  ],
+  "tld": [
+   ".ae",
+   "امارات."
+  ],
+  "phone": [
+   "+971"
+  ],
+  "independent": true,
+  "population": 10986400,
+  "area": 98647.9
+ },
+ {
+  "name": "Argentyna",
+  "alternate": "Argentina",
+  "alpha2": "AR",
+  "alpha3": "ARG",
+  "numeric": "032",
+  "capital": [
+   "Buenos Aires"
+  ],
+  "tld": [
+   ".ar"
+  ],
+  "phone": [
+   "+54"
+  ],
+  "independent": true,
+  "population": 45696159,
+  "area": 2780400
+ },
+ {
+  "name": "Armenia",
+  "alternate": "Armenia",
+  "alpha2": "AM",
+  "alpha3": "ARM",
+  "numeric": "051",
+  "capital": [
+   "Erywań"
+  ],
+  "tld": [
+   ".am"
+  ],
+  "phone": [
+   "+374"
+  ],
+  "independent": true,
+  "population": 3033500,
+  "area": 29740
+ },
+ {
+  "name": "Samoa Amerykańskie",
+  "alternate": "American Samoa",
+  "alpha2": "AS",
+  "alpha3": "ASM",
+  "numeric": "016",
+  "capital": [
+   "Pago Pago"
+  ],
+  "tld": [
+   ".as"
+  ],
+  "phone": [
+   "+1684"
+  ],
+  "independent": false,
+  "population": 46765,
+  "area": 199
+ },
+ {
+  "name": "Antarktyka",
+  "alternate": "Antarctica",
+  "alpha2": "AQ",
+  "alpha3": "ATA",
+  "numeric": "010",
+  "capital": [],
+  "tld": [
+   ".aq"
+  ],
+  "phone": [],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Francuskie Terytoria Południowe i Antarktyczne",
+  "alternate": "French Southern and Antarctic Lands",
+  "alpha2": "TF",
+  "alpha3": "ATF",
+  "numeric": "260",
+  "capital": [
+   "Port-aux-Français"
+  ],
+  "tld": [
+   ".tf"
+  ],
+  "phone": [
+   "+262"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Antigua i Barbuda",
+  "alternate": "Antigua and Barbuda",
+  "alpha2": "AG",
+  "alpha3": "ATG",
+  "numeric": "028",
+  "capital": [
+   "Saint John's"
+  ],
+  "tld": [
+   ".ag"
+  ],
+  "phone": [
+   "+1268"
+  ],
+  "independent": true,
+  "population": 93772,
+  "area": 440.298
+ },
+ {
+  "name": "Australia",
+  "alternate": "Australia",
+  "alpha2": "AU",
+  "alpha3": "AUS",
+  "numeric": "036",
+  "capital": [
+   "Canberra"
+  ],
+  "tld": [
+   ".au"
+  ],
+  "phone": [
+   "+61"
+  ],
+  "independent": true,
+  "population": 27194286,
+  "area": 7741220
+ },
+ {
+  "name": "Austria",
+  "alternate": "Austria",
+  "alpha2": "AT",
+  "alpha3": "AUT",
+  "numeric": "040",
+  "capital": [
+   "Wiedeń"
+  ],
+  "tld": [
+   ".at"
+  ],
+  "phone": [
+   "+43"
+  ],
+  "independent": true,
+  "population": 9177982,
+  "area": 83879
+ },
+ {
+  "name": "Azerbejdżan",
+  "alternate": "Azerbaijan",
+  "alpha2": "AZ",
+  "alpha3": "AZE",
+  "numeric": "031",
+  "capital": [
+   "Baku"
+  ],
+  "tld": [
+   ".az"
+  ],
+  "phone": [
+   "+994"
+  ],
+  "independent": true,
+  "population": 10202830,
+  "area": 86600
+ },
+ {
+  "name": "Burundi",
+  "alternate": "Burundi",
+  "alpha2": "BI",
+  "alpha3": "BDI",
+  "numeric": "108",
+  "capital": [
+   "Gitega"
+  ],
+  "tld": [
+   ".bi"
+  ],
+  "phone": [
+   "+257"
+  ],
+  "independent": true,
+  "population": 14047786,
+  "area": 27834
+ },
+ {
+  "name": "Belgia",
+  "alternate": "Belgium",
+  "alpha2": "BE",
+  "alpha3": "BEL",
+  "numeric": "056",
+  "capital": [
+   "Bruksela"
+  ],
+  "tld": [
+   ".be"
+  ],
+  "phone": [
+   "+32"
+  ],
+  "independent": true,
+  "population": 11858610,
+  "area": 30689.17
+ },
+ {
+  "name": "Benin",
+  "alternate": "Benin",
+  "alpha2": "BJ",
+  "alpha3": "BEN",
+  "numeric": "204",
+  "capital": [
+   "Porto-Novo"
+  ],
+  "tld": [
+   ".bj"
+  ],
+  "phone": [
+   "+229"
+  ],
+  "independent": true,
+  "population": 14462724,
+  "area": 114760
+ },
+ {
+  "name": "Burkina Faso",
+  "alternate": "Burkina Faso",
+  "alpha2": "BF",
+  "alpha3": "BFA",
+  "numeric": "854",
+  "capital": [
+   "Ouagadougou"
+  ],
+  "tld": [
+   ".bf"
+  ],
+  "phone": [
+   "+226"
+  ],
+  "independent": true,
+  "population": 23548781,
+  "area": 274200
+ },
+ {
+  "name": "Bangladesz",
+  "alternate": "Bangladesh",
+  "alpha2": "BD",
+  "alpha3": "BGD",
+  "numeric": "050",
+  "capital": [
+   "Dhaka"
+  ],
+  "tld": [
+   ".bd"
+  ],
+  "phone": [
+   "+880"
+  ],
+  "independent": true,
+  "population": 173562364,
+  "area": 147570
+ },
+ {
+  "name": "Bułgaria",
+  "alternate": "Bulgaria",
+  "alpha2": "BG",
+  "alpha3": "BGR",
+  "numeric": "100",
+  "capital": [
+   "Sofia"
+  ],
+  "tld": [
+   ".bg"
+  ],
+  "phone": [
+   "+359"
+  ],
+  "independent": true,
+  "population": 6441421,
+  "area": 111000
+ },
+ {
+  "name": "Bahrajn",
+  "alternate": "Bahrain",
+  "alpha2": "BH",
+  "alpha3": "BHR",
+  "numeric": "048",
+  "capital": [
+   "Manama"
+  ],
+  "tld": [
+   ".bh"
+  ],
+  "phone": [
+   "+973"
+  ],
+  "independent": true,
+  "population": 1588670,
+  "area": 800
+ },
+ {
+  "name": "Bahamy",
+  "alternate": "Bahamas",
+  "alpha2": "BS",
+  "alpha3": "BHS",
+  "numeric": "044",
+  "capital": [
+   "Nassau"
+  ],
+  "tld": [
+   ".bs"
+  ],
+  "phone": [
+   "+1242"
+  ],
+  "independent": true,
+  "population": 401283,
+  "area": 13878
+ },
+ {
+  "name": "Bośnia i Hercegowina",
+  "alternate": "Bosnia and Herzegovina",
+  "alpha2": "BA",
+  "alpha3": "BIH",
+  "numeric": "070",
+  "capital": [
+   "Sarajewo"
+  ],
+  "tld": [
+   ".ba"
+  ],
+  "phone": [
+   "+387"
+  ],
+  "independent": true,
+  "population": 3164253,
+  "area": null
+ },
+ {
+  "name": "Saint-Barthélemy",
+  "alternate": "Saint Barthélemy",
+  "alpha2": "BL",
+  "alpha3": "BLM",
+  "numeric": "652",
+  "capital": [
+   "Gustavia"
+  ],
+  "tld": [
+   ".bl"
+  ],
+  "phone": [
+   "+590"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Wyspa Świętej Heleny, Wyspa Wniebowstąpienia i Tristan da Cunha",
+  "alternate": "Saint Helena, Ascension and Tristan da Cunha",
+  "alpha2": "SH",
+  "alpha3": "SHN",
+  "numeric": "654",
+  "capital": [
+   "Jamestown"
+  ],
+  "tld": [
+   ".sh",
+   ".ac"
+  ],
+  "phone": [
+   "+290",
+   "+247"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Białoruś",
+  "alternate": "Belarus",
+  "alpha2": "BY",
+  "alpha3": "BLR",
+  "numeric": "112",
+  "capital": [
+   "Mińsk"
+  ],
+  "tld": [
+   ".by"
+  ],
+  "phone": [
+   "+375"
+  ],
+  "independent": true,
+  "population": 9132629,
+  "area": 207629
+ },
+ {
+  "name": "Belize",
+  "alternate": "Belize",
+  "alpha2": "BZ",
+  "alpha3": "BLZ",
+  "numeric": "084",
+  "capital": [
+   "Belmopan"
+  ],
+  "tld": [
+   ".bz"
+  ],
+  "phone": [
+   "+501"
+  ],
+  "independent": true,
+  "population": 417072,
+  "area": 22966
+ },
+ {
+  "name": "Bermudy",
+  "alternate": "Bermuda",
+  "alpha2": "BM",
+  "alpha3": "BMU",
+  "numeric": "060",
+  "capital": [
+   "Hamilton"
+  ],
+  "tld": [
+   ".bm"
+  ],
+  "phone": [
+   "+1441"
+  ],
+  "independent": false,
+  "population": 64636,
+  "area": 4290
+ },
+ {
+  "name": "Boliwia",
+  "alternate": "Bolivia",
+  "alpha2": "BO",
+  "alpha3": "BOL",
+  "numeric": "068",
+  "capital": [
+   "Sucre"
+  ],
+  "tld": [
+   ".bo"
+  ],
+  "phone": [
+   "+591"
+  ],
+  "independent": true,
+  "population": 12413315,
+  "area": 1098580
+ },
+ {
+  "name": "Antyle Holenderskie",
+  "alternate": "Caribbean Netherlands",
+  "alpha2": "BQ",
+  "alpha3": "BES",
+  "numeric": "535",
+  "capital": [
+   "Kralendijk",
+   "Oranjestad",
+   "The Bottom"
+  ],
+  "tld": [
+   ".bq",
+   ".nl"
+  ],
+  "phone": [
+   "+599"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Brazylia",
+  "alternate": "Brazil",
+  "alpha2": "BR",
+  "alpha3": "BRA",
+  "numeric": "076",
+  "capital": [
+   "Brasília"
+  ],
+  "tld": [
+   ".br"
+  ],
+  "phone": [
+   "+55"
+  ],
+  "independent": true,
+  "population": 211998573,
+  "area": 8510420
+ },
+ {
+  "name": "Barbados",
+  "alternate": "Barbados",
+  "alpha2": "BB",
+  "alpha3": "BRB",
+  "numeric": "052",
+  "capital": [
+   "Bridgetown"
+  ],
+  "tld": [
+   ".bb"
+  ],
+  "phone": [
+   "+1246"
+  ],
+  "independent": true,
+  "population": 282467,
+  "area": 431
+ },
+ {
+  "name": "Brunei",
+  "alternate": "Brunei",
+  "alpha2": "BN",
+  "alpha3": "BRN",
+  "numeric": "096",
+  "capital": [
+   "Bandar Seri Begawan"
+  ],
+  "tld": [
+   ".bn"
+  ],
+  "phone": [
+   "+673"
+  ],
+  "independent": true,
+  "population": 462721,
+  "area": 5770
+ },
+ {
+  "name": "Bhutan",
+  "alternate": "Bhutan",
+  "alpha2": "BT",
+  "alpha3": "BTN",
+  "numeric": "064",
+  "capital": [
+   "Thimphu"
+  ],
+  "tld": [
+   ".bt"
+  ],
+  "phone": [
+   "+975"
+  ],
+  "independent": true,
+  "population": 791524,
+  "area": 38390
+ },
+ {
+  "name": "Wyspa Bouveta",
+  "alternate": "Bouvet Island",
+  "alpha2": "BV",
+  "alpha3": "BVT",
+  "numeric": "074",
+  "capital": [],
+  "tld": [
+   ".bv"
+  ],
+  "phone": [
+   "+47"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Botswana",
+  "alternate": "Botswana",
+  "alpha2": "BW",
+  "alpha3": "BWA",
+  "numeric": "072",
+  "capital": [
+   "Gaborone"
+  ],
+  "tld": [
+   ".bw"
+  ],
+  "phone": [
+   "+267"
+  ],
+  "independent": true,
+  "population": 2521139,
+  "area": 581730
+ },
+ {
+  "name": "Republika Środkowoafrykańska",
+  "alternate": "Central African Republic",
+  "alpha2": "CF",
+  "alpha3": "CAF",
+  "numeric": "140",
+  "capital": [
+   "Bangui"
+  ],
+  "tld": [
+   ".cf"
+  ],
+  "phone": [
+   "+236"
+  ],
+  "independent": true,
+  "population": 5330690,
+  "area": 622980
+ },
+ {
+  "name": "Kanada",
+  "alternate": "Canada",
+  "alpha2": "CA",
+  "alpha3": "CAN",
+  "numeric": "124",
+  "capital": [
+   "Ottawa"
+  ],
+  "tld": [
+   ".ca"
+  ],
+  "phone": [
+   "+1204",
+   "+1226",
+   "+1236",
+   "+1249",
+   "+1250",
+   "+1263",
+   "+1289",
+   "+1306",
+   "+1343",
+   "+1354",
+   "+1365",
+   "+1367",
+   "+1368",
+   "+1382",
+   "+1387",
+   "+1403",
+   "+1416",
+   "+1418",
+   "+1428",
+   "+1431",
+   "+1437",
+   "+1438",
+   "+1450",
+   "+1468",
+   "+1474",
+   "+1506",
+   "+1514",
+   "+1519",
+   "+1548",
+   "+1579",
+   "+1581",
+   "+1584",
+   "+1587",
+   "+1600",
+   "+1604",
+   "+1613",
+   "+1622",
+   "+1633",
+   "+1639",
+   "+1644",
+   "+1647",
+   "+1655",
+   "+1672",
+   "+1677",
+   "+1683",
+   "+1688",
+   "+1705",
+   "+1709",
+   "+1742",
+   "+1753",
+   "+1778",
+   "+1780",
+   "+1782",
+   "+1807",
+   "+1819",
+   "+1825",
+   "+1867",
+   "+1873",
+   "+1879",
+   "+1902",
+   "+1905",
+   "+1942"
+  ],
+  "independent": true,
+  "population": 41262329,
+  "area": 15634410
+ },
+ {
+  "name": "Wyspy Kokosowe",
+  "alternate": "Cocos (Keeling) Islands",
+  "alpha2": "CC",
+  "alpha3": "CCK",
+  "numeric": "166",
+  "capital": [
+   "West Island"
+  ],
+  "tld": [
+   ".cc"
+  ],
+  "phone": [
+   "+61"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Szwajcaria",
+  "alternate": "Switzerland",
+  "alpha2": "CH",
+  "alpha3": "CHE",
+  "numeric": "756",
+  "capital": [
+   "Berno"
+  ],
+  "tld": [
+   ".ch"
+  ],
+  "phone": [
+   "+41"
+  ],
+  "independent": true,
+  "population": 9005582,
+  "area": 41290.7
+ },
+ {
+  "name": "Chile",
+  "alternate": "Chile",
+  "alpha2": "CL",
+  "alpha3": "CHL",
+  "numeric": "152",
+  "capital": [
+   "Santiago"
+  ],
+  "tld": [
+   ".cl"
+  ],
+  "phone": [
+   "+56"
+  ],
+  "independent": true,
+  "population": 19764771,
+  "area": 756556.4
+ },
+ {
+  "name": "Chiny",
+  "alternate": "China",
+  "alpha2": "CN",
+  "alpha3": "CHN",
+  "numeric": "156",
+  "capital": [
+   "Pekin"
+  ],
+  "tld": [
+   ".cn",
+   ".中国",
+   ".中國",
+   ".公司",
+   ".网络"
+  ],
+  "phone": [
+   "+86"
+  ],
+  "independent": true,
+  "population": 1408975000,
+  "area": 9562910
+ },
+ {
+  "name": "Wybrzeże Kości Słoniowej",
+  "alternate": "Ivory Coast",
+  "alpha2": "CI",
+  "alpha3": "CIV",
+  "numeric": "384",
+  "capital": [
+   "Yamoussoukro"
+  ],
+  "tld": [
+   ".ci"
+  ],
+  "phone": [
+   "+225"
+  ],
+  "independent": true,
+  "population": 31934230,
+  "area": 322460
+ },
+ {
+  "name": "Kamerun",
+  "alternate": "Cameroon",
+  "alpha2": "CM",
+  "alpha3": "CMR",
+  "numeric": "120",
+  "capital": [
+   "Yaoundé"
+  ],
+  "tld": [
+   ".cm"
+  ],
+  "phone": [
+   "+237"
+  ],
+  "independent": true,
+  "population": 29123744,
+  "area": 475442
+ },
+ {
+  "name": "Demokratyczna Republika Konga",
+  "alternate": "DR Congo",
+  "alpha2": "CD",
+  "alpha3": "COD",
+  "numeric": "180",
+  "capital": [
+   "Kinshasa"
+  ],
+  "tld": [
+   ".cd"
+  ],
+  "phone": [
+   "+243"
+  ],
+  "independent": true,
+  "population": 109276265,
+  "area": 2345410
+ },
+ {
+  "name": "Kongo",
+  "alternate": "Congo",
+  "alpha2": "CG",
+  "alpha3": "COG",
+  "numeric": "178",
+  "capital": [
+   "Brazzaville"
+  ],
+  "tld": [
+   ".cg"
+  ],
+  "phone": [
+   "+242"
+  ],
+  "independent": true,
+  "population": 6332961,
+  "area": 342000
+ },
+ {
+  "name": "Wyspy Cooka",
+  "alternate": "Cook Islands",
+  "alpha2": "CK",
+  "alpha3": "COK",
+  "numeric": "184",
+  "capital": [
+   "Avarua"
+  ],
+  "tld": [
+   ".ck"
+  ],
+  "phone": [
+   "+682"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Kolumbia",
+  "alternate": "Colombia",
+  "alpha2": "CO",
+  "alpha3": "COL",
+  "numeric": "170",
+  "capital": [
+   "Bogota"
+  ],
+  "tld": [
+   ".co"
+  ],
+  "phone": [
+   "+57"
+  ],
+  "independent": true,
+  "population": 52886363,
+  "area": 1140619.1
+ },
+ {
+  "name": "Komory",
+  "alternate": "Comoros",
+  "alpha2": "KM",
+  "alpha3": "COM",
+  "numeric": "174",
+  "capital": [
+   "Moroni"
+  ],
+  "tld": [
+   ".km"
+  ],
+  "phone": [
+   "+269"
+  ],
+  "independent": true,
+  "population": 866628,
+  "area": 1869.7
+ },
+ {
+  "name": "Republika Zielonego Przylądka",
+  "alternate": "Cape Verde",
+  "alpha2": "CV",
+  "alpha3": "CPV",
+  "numeric": "132",
+  "capital": [
+   "Praia"
+  ],
+  "tld": [
+   ".cv"
+  ],
+  "phone": [
+   "+238"
+  ],
+  "independent": true,
+  "population": 524877,
+  "area": 4030
+ },
+ {
+  "name": "Kostaryka",
+  "alternate": "Costa Rica",
+  "alpha2": "CR",
+  "alpha3": "CRI",
+  "numeric": "188",
+  "capital": [
+   "San José"
+  ],
+  "tld": [
+   ".cr"
+  ],
+  "phone": [
+   "+506"
+  ],
+  "independent": true,
+  "population": 5129910,
+  "area": 51100
+ },
+ {
+  "name": "Kuba",
+  "alternate": "Cuba",
+  "alpha2": "CU",
+  "alpha3": "CUB",
+  "numeric": "192",
+  "capital": [
+   "Hawana"
+  ],
+  "tld": [
+   ".cu"
+  ],
+  "phone": [
+   "+53"
+  ],
+  "independent": true,
+  "population": 10979783,
+  "area": 109884.01
+ },
+ {
+  "name": "Curaçao",
+  "alternate": "Curaçao",
+  "alpha2": "CW",
+  "alpha3": "CUW",
+  "numeric": "531",
+  "capital": [
+   "Willemstad"
+  ],
+  "tld": [
+   ".cw"
+  ],
+  "phone": [
+   "+599"
+  ],
+  "independent": false,
+  "population": 155967,
+  "area": 444
+ },
+ {
+  "name": "Wyspa Bożego Narodzenia",
+  "alternate": "Christmas Island",
+  "alpha2": "CX",
+  "alpha3": "CXR",
+  "numeric": "162",
+  "capital": [
+   "Flying Fish Cove"
+  ],
+  "tld": [
+   ".cx"
+  ],
+  "phone": [
+   "+61"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Kajmany",
+  "alternate": "Cayman Islands",
+  "alpha2": "KY",
+  "alpha3": "CYM",
+  "numeric": "136",
+  "capital": [
+   "George Town"
+  ],
+  "tld": [
+   ".ky"
+  ],
+  "phone": [
+   "+1345"
+  ],
+  "independent": false,
+  "population": 74457,
+  "area": 264
+ },
+ {
+  "name": "Cypr",
+  "alternate": "Cyprus",
+  "alpha2": "CY",
+  "alpha3": "CYP",
+  "numeric": "196",
+  "capital": [
+   "Nikozja"
+  ],
+  "tld": [
+   ".cy"
+  ],
+  "phone": [
+   "+357"
+  ],
+  "independent": true,
+  "population": 1358282,
+  "area": 9250
+ },
+ {
+  "name": "Czechy",
+  "alternate": "Czechia",
+  "alpha2": "CZ",
+  "alpha3": "CZE",
+  "numeric": "203",
+  "capital": [
+   "Praga"
+  ],
+  "tld": [
+   ".cz"
+  ],
+  "phone": [
+   "+420"
+  ],
+  "independent": true,
+  "population": 10905028,
+  "area": 78871.42
+ },
+ {
+  "name": "Niemcy",
+  "alternate": "Germany",
+  "alpha2": "DE",
+  "alpha3": "DEU",
+  "numeric": "276",
+  "capital": [
+   "Berlin"
+  ],
+  "tld": [
+   ".de"
+  ],
+  "phone": [
+   "+49"
+  ],
+  "independent": true,
+  "population": 83516593,
+  "area": 357680
+ },
+ {
+  "name": "Dżibuti",
+  "alternate": "Djibouti",
+  "alpha2": "DJ",
+  "alpha3": "DJI",
+  "numeric": "262",
+  "capital": [
+   "Dżibuti"
+  ],
+  "tld": [
+   ".dj"
+  ],
+  "phone": [
+   "+253"
+  ],
+  "independent": true,
+  "population": 1168722,
+  "area": 23200
+ },
+ {
+  "name": "Dominika",
+  "alternate": "Dominica",
+  "alpha2": "DM",
+  "alpha3": "DMA",
+  "numeric": "212",
+  "capital": [
+   "Roseau"
+  ],
+  "tld": [
+   ".dm"
+  ],
+  "phone": [
+   "+1767"
+  ],
+  "independent": true,
+  "population": 66205,
+  "area": 751
+ },
+ {
+  "name": "Dania",
+  "alternate": "Denmark",
+  "alpha2": "DK",
+  "alpha3": "DNK",
+  "numeric": "208",
+  "capital": [
+   "Kopenhaga"
+  ],
+  "tld": [
+   ".dk"
+  ],
+  "phone": [
+   "+45"
+  ],
+  "independent": true,
+  "population": 5976992,
+  "area": 42920
+ },
+ {
+  "name": "Dominikana",
+  "alternate": "Dominican Republic",
+  "alpha2": "DO",
+  "alpha3": "DOM",
+  "numeric": "214",
+  "capital": [
+   "Santo Domingo"
+  ],
+  "tld": [
+   ".do"
+  ],
+  "phone": [
+   "+1809",
+   "+1829",
+   "+1849"
+  ],
+  "independent": true,
+  "population": 11427557,
+  "area": 146839.46
+ },
+ {
+  "name": "Algieria",
+  "alternate": "Algeria",
+  "alpha2": "DZ",
+  "alpha3": "DZA",
+  "numeric": "012",
+  "capital": [
+   "Algier"
+  ],
+  "tld": [
+   ".dz",
+   "الجزائر."
+  ],
+  "phone": [
+   "+213"
+  ],
+  "independent": true,
+  "population": 46814308,
+  "area": 2381740
+ },
+ {
+  "name": "Ekwador",
+  "alternate": "Ecuador",
+  "alpha2": "EC",
+  "alpha3": "ECU",
+  "numeric": "218",
+  "capital": [
+   "Quito"
+  ],
+  "tld": [
+   ".ec"
+  ],
+  "phone": [
+   "+593"
+  ],
+  "independent": true,
+  "population": 18135478,
+  "area": 256370
+ },
+ {
+  "name": "Egipt",
+  "alternate": "Egypt",
+  "alpha2": "EG",
+  "alpha3": "EGY",
+  "numeric": "818",
+  "capital": [
+   "Kair"
+  ],
+  "tld": [
+   ".eg",
+   ".مصر"
+  ],
+  "phone": [
+   "+20"
+  ],
+  "independent": true,
+  "population": 116538258,
+  "area": 1001450
+ },
+ {
+  "name": "Erytrea",
+  "alternate": "Eritrea",
+  "alpha2": "ER",
+  "alpha3": "ERI",
+  "numeric": "232",
+  "capital": [
+   "Asmara"
+  ],
+  "tld": [
+   ".er"
+  ],
+  "phone": [
+   "+291"
+  ],
+  "independent": true,
+  "population": 3535603,
+  "area": 121630
+ },
+ {
+  "name": "Sahara Zachodnia",
+  "alternate": "Western Sahara",
+  "alpha2": "EH",
+  "alpha3": "ESH",
+  "numeric": "732",
+  "capital": [
+   "El Aaiún"
+  ],
+  "tld": [
+   ".eh"
+  ],
+  "phone": [
+   "+2125288",
+   "+2125289"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Hiszpania",
+  "alternate": "Spain",
+  "alpha2": "ES",
+  "alpha3": "ESP",
+  "numeric": "724",
+  "capital": [
+   "Madryt"
+  ],
+  "tld": [
+   ".es"
+  ],
+  "phone": [
+   "+34"
+  ],
+  "independent": true,
+  "population": 48848840,
+  "area": 505981.25
+ },
+ {
+  "name": "Estonia",
+  "alternate": "Estonia",
+  "alpha2": "EE",
+  "alpha3": "EST",
+  "numeric": "233",
+  "capital": [
+   "Tallinn"
+  ],
+  "tld": [
+   ".ee"
+  ],
+  "phone": [
+   "+372"
+  ],
+  "independent": true,
+  "population": 1372341,
+  "area": 45340
+ },
+ {
+  "name": "Etiopia",
+  "alternate": "Ethiopia",
+  "alpha2": "ET",
+  "alpha3": "ETH",
+  "numeric": "231",
+  "capital": [
+   "Addis Abeba"
+  ],
+  "tld": [
+   ".et"
+  ],
+  "phone": [
+   "+251"
+  ],
+  "independent": true,
+  "population": 132059767,
+  "area": 1129818.8
+ },
+ {
+  "name": "Finlandia",
+  "alternate": "Finland",
+  "alpha2": "FI",
+  "alpha3": "FIN",
+  "numeric": "246",
+  "capital": [
+   "Helsinki"
+  ],
+  "tld": [
+   ".fi"
+  ],
+  "phone": [
+   "+358"
+  ],
+  "independent": true,
+  "population": 5619911,
+  "area": 338485
+ },
+ {
+  "name": "Fidżi",
+  "alternate": "Fiji",
+  "alpha2": "FJ",
+  "alpha3": "FJI",
+  "numeric": "242",
+  "capital": [
+   "Suva"
+  ],
+  "tld": [
+   ".fj"
+  ],
+  "phone": [
+   "+679"
+  ],
+  "independent": true,
+  "population": 928784,
+  "area": 18333
+ },
+ {
+  "name": "Falklandy",
+  "alternate": "Falkland Islands",
+  "alpha2": "FK",
+  "alpha3": "FLK",
+  "numeric": "238",
+  "capital": [
+   "Stanley"
+  ],
+  "tld": [
+   ".fk"
+  ],
+  "phone": [
+   "+500"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Francja",
+  "alternate": "France",
+  "alpha2": "FR",
+  "alpha3": "FRA",
+  "numeric": "250",
+  "capital": [
+   "Paryż"
+  ],
+  "tld": [
+   ".fr"
+  ],
+  "phone": [
+   "+33"
+  ],
+  "independent": true,
+  "population": 68551653,
+  "area": 606410
+ },
+ {
+  "name": "Wyspy Owcze",
+  "alternate": "Faroe Islands",
+  "alpha2": "FO",
+  "alpha3": "FRO",
+  "numeric": "234",
+  "capital": [
+   "Tórshavn"
+  ],
+  "tld": [
+   ".fo"
+  ],
+  "phone": [
+   "+298"
+  ],
+  "independent": false,
+  "population": 54640,
+  "area": 12960
+ },
+ {
+  "name": "Mikronezja",
+  "alternate": "Micronesia",
+  "alpha2": "FM",
+  "alpha3": "FSM",
+  "numeric": "583",
+  "capital": [
+   "Palikir"
+  ],
+  "tld": [
+   ".fm"
+  ],
+  "phone": [
+   "+691"
+  ],
+  "independent": true,
+  "population": 113160,
+  "area": 701
+ },
+ {
+  "name": "Gabon",
+  "alternate": "Gabon",
+  "alpha2": "GA",
+  "alpha3": "GAB",
+  "numeric": "266",
+  "capital": [
+   "Libreville"
+  ],
+  "tld": [
+   ".ga"
+  ],
+  "phone": [
+   "+241"
+  ],
+  "independent": true,
+  "population": 2538952,
+  "area": 267670
+ },
+ {
+  "name": "Zjednoczone Królestwo",
+  "alternate": "United Kingdom",
+  "alpha2": "GB",
+  "alpha3": "GBR",
+  "numeric": "826",
+  "capital": [
+   "Londyn"
+  ],
+  "tld": [
+   ".uk"
+  ],
+  "phone": [
+   "+44"
+  ],
+  "independent": true,
+  "population": 69281000,
+  "area": 243610
+ },
+ {
+  "name": "Gruzja",
+  "alternate": "Georgia",
+  "alpha2": "GE",
+  "alpha3": "GEO",
+  "numeric": "268",
+  "capital": [
+   "Tbilisi"
+  ],
+  "tld": [
+   ".ge"
+  ],
+  "phone": [
+   "+995"
+  ],
+  "independent": true,
+  "population": 3812518,
+  "area": 69700
+ },
+ {
+  "name": "Guernsey",
+  "alternate": "Guernsey",
+  "alpha2": "GG",
+  "alpha3": "GGY",
+  "numeric": "831",
+  "capital": [
+   "St. Peter Port"
+  ],
+  "tld": [
+   ".gg"
+  ],
+  "phone": [
+   "+44"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Ghana",
+  "alternate": "Ghana",
+  "alpha2": "GH",
+  "alpha3": "GHA",
+  "numeric": "288",
+  "capital": [
+   "Accra"
+  ],
+  "tld": [
+   ".gh"
+  ],
+  "phone": [
+   "+233"
+  ],
+  "independent": true,
+  "population": 34427414,
+  "area": 238539
+ },
+ {
+  "name": "Gibraltar",
+  "alternate": "Gibraltar",
+  "alpha2": "GI",
+  "alpha3": "GIB",
+  "numeric": "292",
+  "capital": [
+   "Gibraltar"
+  ],
+  "tld": [
+   ".gi"
+  ],
+  "phone": [
+   "+350"
+  ],
+  "independent": false,
+  "population": 39329,
+  "area": 10
+ },
+ {
+  "name": "Gwinea",
+  "alternate": "Guinea",
+  "alpha2": "GN",
+  "alpha3": "GIN",
+  "numeric": "324",
+  "capital": [
+   "Conakry"
+  ],
+  "tld": [
+   ".gn"
+  ],
+  "phone": [
+   "+224"
+  ],
+  "independent": true,
+  "population": 14754785,
+  "area": 245857
+ },
+ {
+  "name": "Gwadelupa",
+  "alternate": "Guadeloupe",
+  "alpha2": "GP",
+  "alpha3": "GLP",
+  "numeric": "312",
+  "capital": [
+   "Basse-Terre"
+  ],
+  "tld": [
+   ".gp"
+  ],
+  "phone": [
+   "+590"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Gambia",
+  "alternate": "Gambia",
+  "alpha2": "GM",
+  "alpha3": "GMB",
+  "numeric": "270",
+  "capital": [
+   "Banjul"
+  ],
+  "tld": [
+   ".gm"
+  ],
+  "phone": [
+   "+220"
+  ],
+  "independent": true,
+  "population": 2759988,
+  "area": 11295
+ },
+ {
+  "name": "Gwinea Bissau",
+  "alternate": "Guinea-Bissau",
+  "alpha2": "GW",
+  "alpha3": "GNB",
+  "numeric": "624",
+  "capital": [
+   "Bissau"
+  ],
+  "tld": [
+   ".gw"
+  ],
+  "phone": [
+   "+245"
+  ],
+  "independent": true,
+  "population": 2201352,
+  "area": 36125
+ },
+ {
+  "name": "Gwinea Równikowa",
+  "alternate": "Equatorial Guinea",
+  "alpha2": "GQ",
+  "alpha3": "GNQ",
+  "numeric": "226",
+  "capital": [
+   "Ciudad de la Paz"
+  ],
+  "tld": [
+   ".gq"
+  ],
+  "phone": [
+   "+240"
+  ],
+  "independent": true,
+  "population": 1892516,
+  "area": 28051.5
+ },
+ {
+  "name": "Grecja",
+  "alternate": "Greece",
+  "alpha2": "GR",
+  "alpha3": "GRC",
+  "numeric": "300",
+  "capital": [
+   "Ateny"
+  ],
+  "tld": [
+   ".gr"
+  ],
+  "phone": [
+   "+30"
+  ],
+  "independent": true,
+  "population": 10405134,
+  "area": 131960
+ },
+ {
+  "name": "Grenada",
+  "alternate": "Grenada",
+  "alpha2": "GD",
+  "alpha3": "GRD",
+  "numeric": "308",
+  "capital": [
+   "St. George's"
+  ],
+  "tld": [
+   ".gd"
+  ],
+  "phone": [
+   "+1473"
+  ],
+  "independent": true,
+  "population": 117207,
+  "area": 344
+ },
+ {
+  "name": "Grenlandia",
+  "alternate": "Greenland",
+  "alpha2": "GL",
+  "alpha3": "GRL",
+  "numeric": "304",
+  "capital": [
+   "Nuuk"
+  ],
+  "tld": [
+   ".gl"
+  ],
+  "phone": [
+   "+299"
+  ],
+  "independent": false,
+  "population": 56836,
+  "area": 410449
+ },
+ {
+  "name": "Gwatemala",
+  "alternate": "Guatemala",
+  "alpha2": "GT",
+  "alpha3": "GTM",
+  "numeric": "320",
+  "capital": [
+   "Guatemala City"
+  ],
+  "tld": [
+   ".gt"
+  ],
+  "phone": [
+   "+502"
+  ],
+  "independent": true,
+  "population": 18406359,
+  "area": 108889
+ },
+ {
+  "name": "Gujana Francuska",
+  "alternate": "French Guiana",
+  "alpha2": "GF",
+  "alpha3": "GUF",
+  "numeric": "254",
+  "capital": [
+   "Cayenne"
+  ],
+  "tld": [
+   ".gf"
+  ],
+  "phone": [
+   "+594"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Guam",
+  "alternate": "Guam",
+  "alpha2": "GU",
+  "alpha3": "GUM",
+  "numeric": "316",
+  "capital": [
+   "Hagåtña"
+  ],
+  "tld": [
+   ".gu"
+  ],
+  "phone": [
+   "+1671"
+  ],
+  "independent": false,
+  "population": 167777,
+  "area": 541
+ },
+ {
+  "name": "Gujana",
+  "alternate": "Guyana",
+  "alpha2": "GY",
+  "alpha3": "GUY",
+  "numeric": "328",
+  "capital": [
+   "Georgetown"
+  ],
+  "tld": [
+   ".gy"
+  ],
+  "phone": [
+   "+592"
+  ],
+  "independent": true,
+  "population": 831087,
+  "area": 214970
+ },
+ {
+  "name": "Hongkong",
+  "alternate": "Hong Kong",
+  "alpha2": "HK",
+  "alpha3": "HKG",
+  "numeric": "344",
+  "capital": [
+   "City of Victoria"
+  ],
+  "tld": [
+   ".hk",
+   ".香港"
+  ],
+  "phone": [
+   "+852"
+  ],
+  "independent": false,
+  "population": 7524100,
+  "area": 1110
+ },
+ {
+  "name": "Wyspy Heard i McDonalda",
+  "alternate": "Heard Island and McDonald Islands",
+  "alpha2": "HM",
+  "alpha3": "HMD",
+  "numeric": "334",
+  "capital": [],
+  "tld": [
+   ".hm",
+   ".aq"
+  ],
+  "phone": [],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Honduras",
+  "alternate": "Honduras",
+  "alpha2": "HN",
+  "alpha3": "HND",
+  "numeric": "340",
+  "capital": [
+   "Tegucigalpa"
+  ],
+  "tld": [
+   ".hn"
+  ],
+  "phone": [
+   "+504"
+  ],
+  "independent": true,
+  "population": 10825703,
+  "area": 112492
+ },
+ {
+  "name": "Chorwacja",
+  "alternate": "Croatia",
+  "alpha2": "HR",
+  "alpha3": "HRV",
+  "numeric": "191",
+  "capital": [
+   "Zagrzeb"
+  ],
+  "tld": [
+   ".hr"
+  ],
+  "phone": [
+   "+385"
+  ],
+  "independent": true,
+  "population": 3866200,
+  "area": 88070
+ },
+ {
+  "name": "Haiti",
+  "alternate": "Haiti",
+  "alpha2": "HT",
+  "alpha3": "HTI",
+  "numeric": "332",
+  "capital": [
+   "Port-au-Prince"
+  ],
+  "tld": [
+   ".ht"
+  ],
+  "phone": [
+   "+509"
+  ],
+  "independent": true,
+  "population": 11772557,
+  "area": 27750
+ },
+ {
+  "name": "Węgry",
+  "alternate": "Hungary",
+  "alpha2": "HU",
+  "alpha3": "HUN",
+  "numeric": "348",
+  "capital": [
+   "Budapeszt"
+  ],
+  "tld": [
+   ".hu"
+  ],
+  "phone": [
+   "+36"
+  ],
+  "independent": true,
+  "population": 9562065,
+  "area": 93030
+ },
+ {
+  "name": "Indonezja",
+  "alternate": "Indonesia",
+  "alpha2": "ID",
+  "alpha3": "IDN",
+  "numeric": "360",
+  "capital": [
+   "Dżakarta"
+  ],
+  "tld": [
+   ".id"
+  ],
+  "phone": [
+   "+62"
+  ],
+  "independent": true,
+  "population": 283487931,
+  "area": 1916906.8
+ },
+ {
+  "name": "Wyspa Man",
+  "alternate": "Isle of Man",
+  "alpha2": "IM",
+  "alpha3": "IMN",
+  "numeric": "833",
+  "capital": [
+   "Douglas"
+  ],
+  "tld": [
+   ".im"
+  ],
+  "phone": [
+   "+44"
+  ],
+  "independent": false,
+  "population": 84160,
+  "area": 572.387
+ },
+ {
+  "name": "Indie",
+  "alternate": "India",
+  "alpha2": "IN",
+  "alpha3": "IND",
+  "numeric": "356",
+  "capital": [
+   "Nowe Delhi"
+  ],
+  "tld": [
+   ".in"
+  ],
+  "phone": [
+   "+91"
+  ],
+  "independent": true,
+  "population": 1450935791,
+  "area": 3287263
+ },
+ {
+  "name": "Brytyjskie Terytorium Oceanu Indyjskiego",
+  "alternate": "British Indian Ocean Territory",
+  "alpha2": "IO",
+  "alpha3": "IOT",
+  "numeric": "086",
+  "capital": [
+   "Diego Garcia"
+  ],
+  "tld": [
+   ".io"
+  ],
+  "phone": [
+   "+246"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Irlandia",
+  "alternate": "Ireland",
+  "alpha2": "IE",
+  "alpha3": "IRL",
+  "numeric": "372",
+  "capital": [
+   "Dublin"
+  ],
+  "tld": [
+   ".ie"
+  ],
+  "phone": [
+   "+353"
+  ],
+  "independent": true,
+  "population": 5395790,
+  "area": 70280
+ },
+ {
+  "name": "Iran",
+  "alternate": "Iran",
+  "alpha2": "IR",
+  "alpha3": "IRN",
+  "numeric": "364",
+  "capital": [
+   "Teheran"
+  ],
+  "tld": [
+   ".ir",
+   "ایران."
+  ],
+  "phone": [
+   "+98"
+  ],
+  "independent": true,
+  "population": 91567738,
+  "area": 1745150
+ },
+ {
+  "name": "Irak",
+  "alternate": "Iraq",
+  "alpha2": "IQ",
+  "alpha3": "IRQ",
+  "numeric": "368",
+  "capital": [
+   "Bagdad"
+  ],
+  "tld": [
+   ".iq"
+  ],
+  "phone": [
+   "+964"
+  ],
+  "independent": true,
+  "population": 46042015,
+  "area": 435050
+ },
+ {
+  "name": "Islandia",
+  "alternate": "Iceland",
+  "alpha2": "IS",
+  "alpha3": "ISL",
+  "numeric": "352",
+  "capital": [
+   "Reykjavik"
+  ],
+  "tld": [
+   ".is"
+  ],
+  "phone": [
+   "+354"
+  ],
+  "independent": true,
+  "population": 386506,
+  "area": 103000
+ },
+ {
+  "name": "Izrael",
+  "alternate": "Israel",
+  "alpha2": "IL",
+  "alpha3": "ISR",
+  "numeric": "376",
+  "capital": [
+   "Jerozolima"
+  ],
+  "tld": [
+   ".il"
+  ],
+  "phone": [
+   "+972"
+  ],
+  "independent": true,
+  "population": 10002200,
+  "area": 22070
+ },
+ {
+  "name": "Włochy",
+  "alternate": "Italy",
+  "alpha2": "IT",
+  "alpha3": "ITA",
+  "numeric": "380",
+  "capital": [
+   "Rzym"
+  ],
+  "tld": [
+   ".it"
+  ],
+  "phone": [
+   "+39"
+  ],
+  "independent": true,
+  "population": 58952704,
+  "area": 302070
+ },
+ {
+  "name": "Jamajka",
+  "alternate": "Jamaica",
+  "alpha2": "JM",
+  "alpha3": "JAM",
+  "numeric": "388",
+  "capital": [
+   "Kingston"
+  ],
+  "tld": [
+   ".jm"
+  ],
+  "phone": [
+   "+1876"
+  ],
+  "independent": true,
+  "population": 2839175,
+  "area": 10991
+ },
+ {
+  "name": "Jersey",
+  "alternate": "Jersey",
+  "alpha2": "JE",
+  "alpha3": "JEY",
+  "numeric": "832",
+  "capital": [
+   "Saint Helier"
+  ],
+  "tld": [
+   ".je"
+  ],
+  "phone": [
+   "+44"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Jordania",
+  "alternate": "Jordan",
+  "alpha2": "JO",
+  "alpha3": "JOR",
+  "numeric": "400",
+  "capital": [
+   "Amman"
+  ],
+  "tld": [
+   ".jo",
+   "الاردن."
+  ],
+  "phone": [
+   "+962"
+  ],
+  "independent": true,
+  "population": 11552876,
+  "area": 89318
+ },
+ {
+  "name": "Japonia",
+  "alternate": "Japan",
+  "alpha2": "JP",
+  "alpha3": "JPN",
+  "numeric": "392",
+  "capital": [
+   "Tokio"
+  ],
+  "tld": [
+   ".jp",
+   ".みんな"
+  ],
+  "phone": [
+   "+81"
+  ],
+  "independent": true,
+  "population": 123975371,
+  "area": 377974.71
+ },
+ {
+  "name": "Kazachstan",
+  "alternate": "Kazakhstan",
+  "alpha2": "KZ",
+  "alpha3": "KAZ",
+  "numeric": "398",
+  "capital": [
+   "Astana"
+  ],
+  "tld": [
+   ".kz",
+   ".қаз"
+  ],
+  "phone": [
+   "+76",
+   "+77"
+  ],
+  "independent": true,
+  "population": 20592571,
+  "area": 2724902
+ },
+ {
+  "name": "Kenia",
+  "alternate": "Kenya",
+  "alpha2": "KE",
+  "alpha3": "KEN",
+  "numeric": "404",
+  "capital": [
+   "Nairobi"
+  ],
+  "tld": [
+   ".ke"
+  ],
+  "phone": [
+   "+254"
+  ],
+  "independent": true,
+  "population": 56432944,
+  "area": 591970
+ },
+ {
+  "name": "Kirgistan",
+  "alternate": "Kyrgyzstan",
+  "alpha2": "KG",
+  "alpha3": "KGZ",
+  "numeric": "417",
+  "capital": [
+   "Biszkek"
+  ],
+  "tld": [
+   ".kg"
+  ],
+  "phone": [
+   "+996"
+  ],
+  "independent": true,
+  "population": 7221868,
+  "area": 199950
+ },
+ {
+  "name": "Kambodża",
+  "alternate": "Cambodia",
+  "alpha2": "KH",
+  "alpha3": "KHM",
+  "numeric": "116",
+  "capital": [
+   "Phnom Penh"
+  ],
+  "tld": [
+   ".kh"
+  ],
+  "phone": [
+   "+855"
+  ],
+  "independent": true,
+  "population": 17638801,
+  "area": 181035
+ },
+ {
+  "name": "Kiribati",
+  "alternate": "Kiribati",
+  "alpha2": "KI",
+  "alpha3": "KIR",
+  "numeric": "296",
+  "capital": [
+   "South Tarawa"
+  ],
+  "tld": [
+   ".ki"
+  ],
+  "phone": [
+   "+686"
+  ],
+  "independent": true,
+  "population": 134518,
+  "area": 811
+ },
+ {
+  "name": "Saint Kitts i Nevis",
+  "alternate": "Saint Kitts and Nevis",
+  "alpha2": "KN",
+  "alpha3": "KNA",
+  "numeric": "659",
+  "capital": [
+   "Basseterre"
+  ],
+  "tld": [
+   ".kn"
+  ],
+  "phone": [
+   "+1869"
+  ],
+  "independent": true,
+  "population": 46843,
+  "area": 261
+ },
+ {
+  "name": "Korea Południowa",
+  "alternate": "South Korea",
+  "alpha2": "KR",
+  "alpha3": "KOR",
+  "numeric": "410",
+  "capital": [
+   "Seul"
+  ],
+  "tld": [
+   ".kr",
+   ".한국"
+  ],
+  "phone": [
+   "+82"
+  ],
+  "independent": true,
+  "population": 51751065,
+  "area": 100460
+ },
+ {
+  "name": "Kosowo",
+  "alternate": "Kosovo",
+  "alpha2": "XK",
+  "alpha3": "UNK",
+  "numeric": null,
+  "capital": [
+   "Prisztina"
+  ],
+  "tld": [
+   ".xk"
+  ],
+  "phone": [
+   "+383"
+  ],
+  "independent": null,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Kuwejt",
+  "alternate": "Kuwait",
+  "alpha2": "KW",
+  "alpha3": "KWT",
+  "numeric": "414",
+  "capital": [
+   "Kuwejt"
+  ],
+  "tld": [
+   ".kw"
+  ],
+  "phone": [
+   "+965"
+  ],
+  "independent": true,
+  "population": 4897263,
+  "area": 17820
+ },
+ {
+  "name": "Laos",
+  "alternate": "Laos",
+  "alpha2": "LA",
+  "alpha3": "LAO",
+  "numeric": "418",
+  "capital": [
+   "Wientian"
+  ],
+  "tld": [
+   ".la"
+  ],
+  "phone": [
+   "+856"
+  ],
+  "independent": true,
+  "population": 7769819,
+  "area": 236800
+ },
+ {
+  "name": "Liban",
+  "alternate": "Lebanon",
+  "alpha2": "LB",
+  "alpha3": "LBN",
+  "numeric": "422",
+  "capital": [
+   "Bejrut"
+  ],
+  "tld": [
+   ".lb"
+  ],
+  "phone": [
+   "+961"
+  ],
+  "independent": true,
+  "population": 5805962,
+  "area": 10452
+ },
+ {
+  "name": "Liberia",
+  "alternate": "Liberia",
+  "alpha2": "LR",
+  "alpha3": "LBR",
+  "numeric": "430",
+  "capital": [
+   "Monrovia"
+  ],
+  "tld": [
+   ".lr"
+  ],
+  "phone": [
+   "+231"
+  ],
+  "independent": true,
+  "population": 5612817,
+  "area": 111370
+ },
+ {
+  "name": "Libia",
+  "alternate": "Libya",
+  "alpha2": "LY",
+  "alpha3": "LBY",
+  "numeric": "434",
+  "capital": [
+   "Trypolis"
+  ],
+  "tld": [
+   ".ly"
+  ],
+  "phone": [
+   "+218"
+  ],
+  "independent": true,
+  "population": 7381023,
+  "area": 1759540
+ },
+ {
+  "name": "Saint Lucia",
+  "alternate": "Saint Lucia",
+  "alpha2": "LC",
+  "alpha3": "LCA",
+  "numeric": "662",
+  "capital": [
+   "Castries"
+  ],
+  "tld": [
+   ".lc"
+  ],
+  "phone": [
+   "+1758"
+  ],
+  "independent": true,
+  "population": 179744,
+  "area": 616
+ },
+ {
+  "name": "Liechtenstein",
+  "alternate": "Liechtenstein",
+  "alpha2": "LI",
+  "alpha3": "LIE",
+  "numeric": "438",
+  "capital": [
+   "Vaduz"
+  ],
+  "tld": [
+   ".li"
+  ],
+  "phone": [
+   "+423"
+  ],
+  "independent": true,
+  "population": 40450,
+  "area": 160
+ },
+ {
+  "name": "Sri Lanka",
+  "alternate": "Sri Lanka",
+  "alpha2": "LK",
+  "alpha3": "LKA",
+  "numeric": "144",
+  "capital": [
+   "Colombo"
+  ],
+  "tld": [
+   ".lk",
+   ".இலங்கை",
+   ".ලංකා"
+  ],
+  "phone": [
+   "+94"
+  ],
+  "independent": true,
+  "population": 21916000,
+  "area": 65610
+ },
+ {
+  "name": "Lesotho",
+  "alternate": "Lesotho",
+  "alpha2": "LS",
+  "alpha3": "LSO",
+  "numeric": "426",
+  "capital": [
+   "Maseru"
+  ],
+  "tld": [
+   ".ls"
+  ],
+  "phone": [
+   "+266"
+  ],
+  "independent": true,
+  "population": 2337423,
+  "area": 30360
+ },
+ {
+  "name": "Litwa",
+  "alternate": "Lithuania",
+  "alpha2": "LT",
+  "alpha3": "LTU",
+  "numeric": "440",
+  "capital": [
+   "Wilno"
+  ],
+  "tld": [
+   ".lt"
+  ],
+  "phone": [
+   "+370"
+  ],
+  "independent": true,
+  "population": 2888278,
+  "area": 65290
+ },
+ {
+  "name": "Luksemburg",
+  "alternate": "Luxembourg",
+  "alpha2": "LU",
+  "alpha3": "LUX",
+  "numeric": "442",
+  "capital": [
+   "Luksemburg"
+  ],
+  "tld": [
+   ".lu"
+  ],
+  "phone": [
+   "+352"
+  ],
+  "independent": true,
+  "population": 677012,
+  "area": 2590
+ },
+ {
+  "name": "Łotwa",
+  "alternate": "Latvia",
+  "alpha2": "LV",
+  "alpha3": "LVA",
+  "numeric": "428",
+  "capital": [
+   "Ryga"
+  ],
+  "tld": [
+   ".lv"
+  ],
+  "phone": [
+   "+371"
+  ],
+  "independent": true,
+  "population": 1866124,
+  "area": 64590
+ },
+ {
+  "name": "Makau",
+  "alternate": "Macau",
+  "alpha2": "MO",
+  "alpha3": "MAC",
+  "numeric": "446",
+  "capital": [],
+  "tld": [
+   ".mo"
+  ],
+  "phone": [
+   "+853"
+  ],
+  "independent": false,
+  "population": 687000,
+  "area": 33.3
+ },
+ {
+  "name": "Saint-Martin",
+  "alternate": "Saint Martin",
+  "alpha2": "MF",
+  "alpha3": "MAF",
+  "numeric": "663",
+  "capital": [
+   "Marigot"
+  ],
+  "tld": [
+   ".fr",
+   ".gp"
+  ],
+  "phone": [
+   "+590"
+  ],
+  "independent": false,
+  "population": 26129,
+  "area": 53
+ },
+ {
+  "name": "Maroko",
+  "alternate": "Morocco",
+  "alpha2": "MA",
+  "alpha3": "MAR",
+  "numeric": "504",
+  "capital": [
+   "Rabat"
+  ],
+  "tld": [
+   ".ma",
+   "المغرب."
+  ],
+  "phone": [
+   "+212"
+  ],
+  "independent": true,
+  "population": 38081173,
+  "area": 446550
+ },
+ {
+  "name": "Monako",
+  "alternate": "Monaco",
+  "alpha2": "MC",
+  "alpha3": "MCO",
+  "numeric": "492",
+  "capital": [
+   "Monaco"
+  ],
+  "tld": [
+   ".mc"
+  ],
+  "phone": [
+   "+377"
+  ],
+  "independent": true,
+  "population": 38631,
+  "area": 74.9
+ },
+ {
+  "name": "Mołdawia",
+  "alternate": "Moldova",
+  "alpha2": "MD",
+  "alpha3": "MDA",
+  "numeric": "498",
+  "capital": [
+   "Kiszyniów"
+  ],
+  "tld": [
+   ".md"
+  ],
+  "phone": [
+   "+373"
+  ],
+  "independent": true,
+  "population": 2402306,
+  "area": 33849
+ },
+ {
+  "name": "Madagaskar",
+  "alternate": "Madagascar",
+  "alpha2": "MG",
+  "alpha3": "MDG",
+  "numeric": "450",
+  "capital": [
+   "Antananarywa"
+  ],
+  "tld": [
+   ".mg"
+  ],
+  "phone": [
+   "+261"
+  ],
+  "independent": true,
+  "population": 31964956,
+  "area": 591896
+ },
+ {
+  "name": "Malediwy",
+  "alternate": "Maldives",
+  "alpha2": "MV",
+  "alpha3": "MDV",
+  "numeric": "462",
+  "capital": [
+   "Malé"
+  ],
+  "tld": [
+   ".mv"
+  ],
+  "phone": [
+   "+960"
+  ],
+  "independent": true,
+  "population": 527799,
+  "area": 300
+ },
+ {
+  "name": "Meksyk",
+  "alternate": "Mexico",
+  "alpha2": "MX",
+  "alpha3": "MEX",
+  "numeric": "484",
+  "capital": [
+   "Meksyk"
+  ],
+  "tld": [
+   ".mx"
+  ],
+  "phone": [
+   "+52"
+  ],
+  "independent": true,
+  "population": 130861007,
+  "area": 1957193.9
+ },
+ {
+  "name": "Wyspy Marshalla",
+  "alternate": "Marshall Islands",
+  "alpha2": "MH",
+  "alpha3": "MHL",
+  "numeric": "584",
+  "capital": [
+   "Majuro"
+  ],
+  "tld": [
+   ".mh"
+  ],
+  "phone": [
+   "+692"
+  ],
+  "independent": true,
+  "population": 37548,
+  "area": 181
+ },
+ {
+  "name": "Macedonia Północna",
+  "alternate": "North Macedonia",
+  "alpha2": "MK",
+  "alpha3": "MKD",
+  "numeric": "807",
+  "capital": [
+   "Skopje"
+  ],
+  "tld": [
+   ".mk"
+  ],
+  "phone": [
+   "+389"
+  ],
+  "independent": true,
+  "population": 1824359,
+  "area": 25713
+ },
+ {
+  "name": "Mali",
+  "alternate": "Mali",
+  "alpha2": "ML",
+  "alpha3": "MLI",
+  "numeric": "466",
+  "capital": [
+   "Bamako"
+  ],
+  "tld": [
+   ".ml"
+  ],
+  "phone": [
+   "+223"
+  ],
+  "independent": true,
+  "population": 24478595,
+  "area": 1241238
+ },
+ {
+  "name": "Malta",
+  "alternate": "Malta",
+  "alpha2": "MT",
+  "alpha3": "MLT",
+  "numeric": "470",
+  "capital": [
+   "Valletta"
+  ],
+  "tld": [
+   ".mt"
+  ],
+  "phone": [
+   "+356"
+  ],
+  "independent": true,
+  "population": 568847,
+  "area": 315.15
+ },
+ {
+  "name": "Mjanma",
+  "alternate": "Myanmar",
+  "alpha2": "MM",
+  "alpha3": "MMR",
+  "numeric": "104",
+  "capital": [
+   "Naypyidaw"
+  ],
+  "tld": [
+   ".mm"
+  ],
+  "phone": [
+   "+95"
+  ],
+  "independent": true,
+  "population": 54500091,
+  "area": 676578
+ },
+ {
+  "name": "Czarnogóra",
+  "alternate": "Montenegro",
+  "alpha2": "ME",
+  "alpha3": "MNE",
+  "numeric": "499",
+  "capital": [
+   "Podgorica"
+  ],
+  "tld": [
+   ".me"
+  ],
+  "phone": [
+   "+382"
+  ],
+  "independent": true,
+  "population": 623525,
+  "area": 13883
+ },
+ {
+  "name": "Mongolia",
+  "alternate": "Mongolia",
+  "alpha2": "MN",
+  "alpha3": "MNG",
+  "numeric": "496",
+  "capital": [
+   "Ulan Bator"
+  ],
+  "tld": [
+   ".mn"
+  ],
+  "phone": [
+   "+976"
+  ],
+  "independent": true,
+  "population": 3524788,
+  "area": 1564115.746
+ },
+ {
+  "name": "Mariany Północne",
+  "alternate": "Northern Mariana Islands",
+  "alpha2": "MP",
+  "alpha3": "MNP",
+  "numeric": "580",
+  "capital": [
+   "Saipan"
+  ],
+  "tld": [
+   ".mp"
+  ],
+  "phone": [
+   "+1670"
+  ],
+  "independent": false,
+  "population": 44278,
+  "area": 457
+ },
+ {
+  "name": "Mozambik",
+  "alternate": "Mozambique",
+  "alpha2": "MZ",
+  "alpha3": "MOZ",
+  "numeric": "508",
+  "capital": [
+   "Maputo"
+  ],
+  "tld": [
+   ".mz"
+  ],
+  "phone": [
+   "+258"
+  ],
+  "independent": true,
+  "population": 34631766,
+  "area": 799380
+ },
+ {
+  "name": "Mauretania",
+  "alternate": "Mauritania",
+  "alpha2": "MR",
+  "alpha3": "MRT",
+  "numeric": "478",
+  "capital": [
+   "Nouakchott"
+  ],
+  "tld": [
+   ".mr"
+  ],
+  "phone": [
+   "+222"
+  ],
+  "independent": true,
+  "population": 5169395,
+  "area": 1030700
+ },
+ {
+  "name": "Montserrat",
+  "alternate": "Montserrat",
+  "alpha2": "MS",
+  "alpha3": "MSR",
+  "numeric": "500",
+  "capital": [
+   "Plymouth"
+  ],
+  "tld": [
+   ".ms"
+  ],
+  "phone": [
+   "+1664"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Martynika",
+  "alternate": "Martinique",
+  "alpha2": "MQ",
+  "alpha3": "MTQ",
+  "numeric": "474",
+  "capital": [
+   "Fort-de-France"
+  ],
+  "tld": [
+   ".mq"
+  ],
+  "phone": [
+   "+596"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Mauritius",
+  "alternate": "Mauritius",
+  "alpha2": "MU",
+  "alpha3": "MUS",
+  "numeric": "480",
+  "capital": [
+   "Port Louis"
+  ],
+  "tld": [
+   ".mu"
+  ],
+  "phone": [
+   "+230"
+  ],
+  "independent": true,
+  "population": 1245779,
+  "area": 2010
+ },
+ {
+  "name": "Malawi",
+  "alternate": "Malawi",
+  "alpha2": "MW",
+  "alpha3": "MWI",
+  "numeric": "454",
+  "capital": [
+   "Lilongwe"
+  ],
+  "tld": [
+   ".mw"
+  ],
+  "phone": [
+   "+265"
+  ],
+  "independent": true,
+  "population": 21655286,
+  "area": 118484
+ },
+ {
+  "name": "Malezja",
+  "alternate": "Malaysia",
+  "alpha2": "MY",
+  "alpha3": "MYS",
+  "numeric": "458",
+  "capital": [
+   "Kuala Lumpur"
+  ],
+  "tld": [
+   ".my"
+  ],
+  "phone": [
+   "+60"
+  ],
+  "independent": true,
+  "population": 35557673,
+  "area": 330534
+ },
+ {
+  "name": "Majotta",
+  "alternate": "Mayotte",
+  "alpha2": "YT",
+  "alpha3": "MYT",
+  "numeric": "175",
+  "capital": [
+   "Mamoudzou"
+  ],
+  "tld": [
+   ".yt"
+  ],
+  "phone": [
+   "+262"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Namibia",
+  "alternate": "Namibia",
+  "alpha2": "NA",
+  "alpha3": "NAM",
+  "numeric": "516",
+  "capital": [
+   "Windhoek"
+  ],
+  "tld": [
+   ".na"
+  ],
+  "phone": [
+   "+264"
+  ],
+  "independent": true,
+  "population": 3030131,
+  "area": 824292
+ },
+ {
+  "name": "Nowa Kaledonia",
+  "alternate": "New Caledonia",
+  "alpha2": "NC",
+  "alpha3": "NCL",
+  "numeric": "540",
+  "capital": [
+   "Nouméa"
+  ],
+  "tld": [
+   ".nc"
+  ],
+  "phone": [
+   "+687"
+  ],
+  "independent": false,
+  "population": 292639,
+  "area": 18576
+ },
+ {
+  "name": "Niger",
+  "alternate": "Niger",
+  "alpha2": "NE",
+  "alpha3": "NER",
+  "numeric": "562",
+  "capital": [
+   "Niamey"
+  ],
+  "tld": [
+   ".ne"
+  ],
+  "phone": [
+   "+227"
+  ],
+  "independent": true,
+  "population": 27032412,
+  "area": 1267000
+ },
+ {
+  "name": "Wyspa Norfolk",
+  "alternate": "Norfolk Island",
+  "alpha2": "NF",
+  "alpha3": "NFK",
+  "numeric": "574",
+  "capital": [
+   "Kingston"
+  ],
+  "tld": [
+   ".nf"
+  ],
+  "phone": [
+   "+672"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Nigeria",
+  "alternate": "Nigeria",
+  "alpha2": "NG",
+  "alpha3": "NGA",
+  "numeric": "566",
+  "capital": [
+   "Abuja"
+  ],
+  "tld": [
+   ".ng"
+  ],
+  "phone": [
+   "+234"
+  ],
+  "independent": true,
+  "population": 232679478,
+  "area": 923768
+ },
+ {
+  "name": "Nikaragua",
+  "alternate": "Nicaragua",
+  "alpha2": "NI",
+  "alpha3": "NIC",
+  "numeric": "558",
+  "capital": [
+   "Managua"
+  ],
+  "tld": [
+   ".ni"
+  ],
+  "phone": [
+   "+505"
+  ],
+  "independent": true,
+  "population": 6916140,
+  "area": null
+ },
+ {
+  "name": "Niue",
+  "alternate": "Niue",
+  "alpha2": "NU",
+  "alpha3": "NIU",
+  "numeric": "570",
+  "capital": [
+   "Alofi"
+  ],
+  "tld": [
+   ".nu"
+  ],
+  "phone": [
+   "+683"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Holandia",
+  "alternate": "Netherlands",
+  "alpha2": "NL",
+  "alpha3": "NLD",
+  "numeric": "528",
+  "capital": [
+   "Amsterdam"
+  ],
+  "tld": [
+   ".nl"
+  ],
+  "phone": [
+   "+31"
+  ],
+  "independent": true,
+  "population": 17993485,
+  "area": 41540
+ },
+ {
+  "name": "Norwegia",
+  "alternate": "Norway",
+  "alpha2": "NO",
+  "alpha3": "NOR",
+  "numeric": "578",
+  "capital": [
+   "Oslo"
+  ],
+  "tld": [
+   ".no"
+  ],
+  "phone": [
+   "+47"
+  ],
+  "independent": true,
+  "population": 5572279,
+  "area": 624500
+ },
+ {
+  "name": "Nepal",
+  "alternate": "Nepal",
+  "alpha2": "NP",
+  "alpha3": "NPL",
+  "numeric": "524",
+  "capital": [
+   "Katmandu"
+  ],
+  "tld": [
+   ".np"
+  ],
+  "phone": [
+   "+977"
+  ],
+  "independent": true,
+  "population": 29651054,
+  "area": 147181
+ },
+ {
+  "name": "Nauru",
+  "alternate": "Nauru",
+  "alpha2": "NR",
+  "alpha3": "NRU",
+  "numeric": "520",
+  "capital": [
+   "Yaren"
+  ],
+  "tld": [
+   ".nr"
+  ],
+  "phone": [
+   "+674"
+  ],
+  "independent": true,
+  "population": 11947,
+  "area": 21
+ },
+ {
+  "name": "Nowa Zelandia",
+  "alternate": "New Zealand",
+  "alpha2": "NZ",
+  "alpha3": "NZL",
+  "numeric": "554",
+  "capital": [
+   "Wellington"
+  ],
+  "tld": [
+   ".nz"
+  ],
+  "phone": [
+   "+64"
+  ],
+  "independent": true,
+  "population": 5290000,
+  "area": 267710
+ },
+ {
+  "name": "Oman",
+  "alternate": "Oman",
+  "alpha2": "OM",
+  "alpha3": "OMN",
+  "numeric": "512",
+  "capital": [
+   "Maskat"
+  ],
+  "tld": [
+   ".om"
+  ],
+  "phone": [
+   "+968"
+  ],
+  "independent": true,
+  "population": 5281538,
+  "area": 309500
+ },
+ {
+  "name": "Pakistan",
+  "alternate": "Pakistan",
+  "alpha2": "PK",
+  "alpha3": "PAK",
+  "numeric": "586",
+  "capital": [
+   "Islamabad"
+  ],
+  "tld": [
+   ".pk"
+  ],
+  "phone": [
+   "+92"
+  ],
+  "independent": true,
+  "population": 251269164,
+  "area": 796100
+ },
+ {
+  "name": "Panama",
+  "alternate": "Panama",
+  "alpha2": "PA",
+  "alpha3": "PAN",
+  "numeric": "591",
+  "capital": [
+   "Panama"
+  ],
+  "tld": [
+   ".pa"
+  ],
+  "phone": [
+   "+507"
+  ],
+  "independent": true,
+  "population": 4515577,
+  "area": 75320
+ },
+ {
+  "name": "Pitcairn",
+  "alternate": "Pitcairn Islands",
+  "alpha2": "PN",
+  "alpha3": "PCN",
+  "numeric": "612",
+  "capital": [
+   "Adamstown"
+  ],
+  "tld": [
+   ".pn"
+  ],
+  "phone": [
+   "+64"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Peru",
+  "alternate": "Peru",
+  "alpha2": "PE",
+  "alpha3": "PER",
+  "numeric": "604",
+  "capital": [
+   "Lima"
+  ],
+  "tld": [
+   ".pe"
+  ],
+  "phone": [
+   "+51"
+  ],
+  "independent": true,
+  "population": 34217848,
+  "area": 1285215.6
+ },
+ {
+  "name": "Filipiny",
+  "alternate": "Philippines",
+  "alpha2": "PH",
+  "alpha3": "PHL",
+  "numeric": "608",
+  "capital": [
+   "Manila"
+  ],
+  "tld": [
+   ".ph"
+  ],
+  "phone": [
+   "+63"
+  ],
+  "independent": true,
+  "population": 115843670,
+  "area": 300000
+ },
+ {
+  "name": "Palau",
+  "alternate": "Palau",
+  "alpha2": "PW",
+  "alpha3": "PLW",
+  "numeric": "585",
+  "capital": [
+   "Ngerulmud"
+  ],
+  "tld": [
+   ".pw"
+  ],
+  "phone": [
+   "+680"
+  ],
+  "independent": true,
+  "population": 17695,
+  "area": 460
+ },
+ {
+  "name": "Papua-Nowa Gwinea",
+  "alternate": "Papua New Guinea",
+  "alpha2": "PG",
+  "alpha3": "PNG",
+  "numeric": "598",
+  "capital": [
+   "Port Moresby"
+  ],
+  "tld": [
+   ".pg"
+  ],
+  "phone": [
+   "+675"
+  ],
+  "independent": true,
+  "population": 10576502,
+  "area": 462840
+ },
+ {
+  "name": "Polska",
+  "alternate": "Poland",
+  "alpha2": "PL",
+  "alpha3": "POL",
+  "numeric": "616",
+  "capital": [
+   "Warszawa"
+  ],
+  "tld": [
+   ".pl"
+  ],
+  "phone": [
+   "+48"
+  ],
+  "independent": true,
+  "population": 36559233,
+  "area": 313940
+ },
+ {
+  "name": "Portoryko",
+  "alternate": "Puerto Rico",
+  "alpha2": "PR",
+  "alpha3": "PRI",
+  "numeric": "630",
+  "capital": [
+   "San Juan"
+  ],
+  "tld": [
+   ".pr"
+  ],
+  "phone": [
+   "+1787",
+   "+1939"
+  ],
+  "independent": false,
+  "population": 3202521,
+  "area": 8870
+ },
+ {
+  "name": "Korea Północna",
+  "alternate": "North Korea",
+  "alpha2": "KP",
+  "alpha3": "PRK",
+  "numeric": "408",
+  "capital": [
+   "Pjongjang"
+  ],
+  "tld": [
+   ".kp"
+  ],
+  "phone": [
+   "+850"
+  ],
+  "independent": true,
+  "population": 26498823,
+  "area": 120540
+ },
+ {
+  "name": "Portugalia",
+  "alternate": "Portugal",
+  "alpha2": "PT",
+  "alpha3": "PRT",
+  "numeric": "620",
+  "capital": [
+   "Lizbona"
+  ],
+  "tld": [
+   ".pt"
+  ],
+  "phone": [
+   "+351"
+  ],
+  "independent": true,
+  "population": 10694681,
+  "area": 92230
+ },
+ {
+  "name": "Paragwaj",
+  "alternate": "Paraguay",
+  "alpha2": "PY",
+  "alpha3": "PRY",
+  "numeric": "600",
+  "capital": [
+   "Asunción"
+  ],
+  "tld": [
+   ".py"
+  ],
+  "phone": [
+   "+595"
+  ],
+  "independent": true,
+  "population": 6929153,
+  "area": 406752
+ },
+ {
+  "name": "Palestyna",
+  "alternate": "Palestine",
+  "alpha2": "PS",
+  "alpha3": "PSE",
+  "numeric": "275",
+  "capital": [
+   "Ramallah"
+  ],
+  "tld": [
+   ".ps",
+   "فلسطين."
+  ],
+  "phone": [
+   "+970"
+  ],
+  "independent": false,
+  "population": 5289152,
+  "area": 6025
+ },
+ {
+  "name": "Polinezja Francuska",
+  "alternate": "French Polynesia",
+  "alpha2": "PF",
+  "alpha3": "PYF",
+  "numeric": "258",
+  "capital": [
+   "Papeetē"
+  ],
+  "tld": [
+   ".pf"
+  ],
+  "phone": [
+   "+689"
+  ],
+  "independent": false,
+  "population": 281807,
+  "area": 3521
+ },
+ {
+  "name": "Katar",
+  "alternate": "Qatar",
+  "alpha2": "QA",
+  "alpha3": "QAT",
+  "numeric": "634",
+  "capital": [
+   "Doha"
+  ],
+  "tld": [
+   ".qa",
+   "قطر."
+  ],
+  "phone": [
+   "+974"
+  ],
+  "independent": true,
+  "population": 2857822,
+  "area": 11636.8
+ },
+ {
+  "name": "Reunion",
+  "alternate": "Réunion",
+  "alpha2": "RE",
+  "alpha3": "REU",
+  "numeric": "638",
+  "capital": [
+   "Saint-Denis"
+  ],
+  "tld": [
+   ".re"
+  ],
+  "phone": [
+   "+262"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Rumunia",
+  "alternate": "Romania",
+  "alpha2": "RO",
+  "alpha3": "ROU",
+  "numeric": "642",
+  "capital": [
+   "Bukareszt"
+  ],
+  "tld": [
+   ".ro"
+  ],
+  "phone": [
+   "+40"
+  ],
+  "independent": true,
+  "population": 19051804,
+  "area": 238397
+ },
+ {
+  "name": "Rosja",
+  "alternate": "Russia",
+  "alpha2": "RU",
+  "alpha3": "RUS",
+  "numeric": "643",
+  "capital": [
+   "Moskwa"
+  ],
+  "tld": [
+   ".ru",
+   ".su",
+   ".рф"
+  ],
+  "phone": [
+   "+73",
+   "+74",
+   "+75",
+   "+78",
+   "+79"
+  ],
+  "independent": true,
+  "population": 143669648,
+  "area": 17125190
+ },
+ {
+  "name": "Rwanda",
+  "alternate": "Rwanda",
+  "alpha2": "RW",
+  "alpha3": "RWA",
+  "numeric": "646",
+  "capital": [
+   "Kigali"
+  ],
+  "tld": [
+   ".rw"
+  ],
+  "phone": [
+   "+250"
+  ],
+  "independent": true,
+  "population": 14256567,
+  "area": 26340
+ },
+ {
+  "name": "Arabia Saudyjska",
+  "alternate": "Saudi Arabia",
+  "alpha2": "SA",
+  "alpha3": "SAU",
+  "numeric": "682",
+  "capital": [
+   "Rijad"
+  ],
+  "tld": [
+   ".sa",
+   ".السعودية"
+  ],
+  "phone": [
+   "+966"
+  ],
+  "independent": true,
+  "population": 35300280,
+  "area": 2149690
+ },
+ {
+  "name": "Sudan",
+  "alternate": "Sudan",
+  "alpha2": "SD",
+  "alpha3": "SDN",
+  "numeric": "729",
+  "capital": [
+   "Chartum"
+  ],
+  "tld": [
+   ".sd"
+  ],
+  "phone": [
+   "+249"
+  ],
+  "independent": true,
+  "population": 50448963,
+  "area": 1878000
+ },
+ {
+  "name": "Senegal",
+  "alternate": "Senegal",
+  "alpha2": "SN",
+  "alpha3": "SEN",
+  "numeric": "686",
+  "capital": [
+   "Dakar"
+  ],
+  "tld": [
+   ".sn"
+  ],
+  "phone": [
+   "+221"
+  ],
+  "independent": true,
+  "population": 18501984,
+  "area": 196710
+ },
+ {
+  "name": "Singapur",
+  "alternate": "Singapore",
+  "alpha2": "SG",
+  "alpha3": "SGP",
+  "numeric": "702",
+  "capital": [
+   "Singapur"
+  ],
+  "tld": [
+   ".sg",
+   ".新加坡",
+   ".சிங்கப்பூர்"
+  ],
+  "phone": [
+   "+65"
+  ],
+  "independent": true,
+  "population": 6036860,
+  "area": 735.6
+ },
+ {
+  "name": "Georgia Południowa i Sandwich Południowy",
+  "alternate": "South Georgia",
+  "alpha2": "GS",
+  "alpha3": "SGS",
+  "numeric": "239",
+  "capital": [
+   "King Edward Point"
+  ],
+  "tld": [
+   ".gs"
+  ],
+  "phone": [
+   "+500"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Svalbard i Jan Mayen",
+  "alternate": "Svalbard and Jan Mayen",
+  "alpha2": "SJ",
+  "alpha3": "SJM",
+  "numeric": "744",
+  "capital": [
+   "Longyearbyen"
+  ],
+  "tld": [
+   ".sj"
+  ],
+  "phone": [
+   "+4779"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Wyspy Salomona",
+  "alternate": "Solomon Islands",
+  "alpha2": "SB",
+  "alpha3": "SLB",
+  "numeric": "090",
+  "capital": [
+   "Honiara"
+  ],
+  "tld": [
+   ".sb"
+  ],
+  "phone": [
+   "+677"
+  ],
+  "independent": true,
+  "population": 819198,
+  "area": 28446
+ },
+ {
+  "name": "Sierra Leone",
+  "alternate": "Sierra Leone",
+  "alpha2": "SL",
+  "alpha3": "SLE",
+  "numeric": "694",
+  "capital": [
+   "Freetown"
+  ],
+  "tld": [
+   ".sl"
+  ],
+  "phone": [
+   "+232"
+  ],
+  "independent": true,
+  "population": 8642022,
+  "area": 72300
+ },
+ {
+  "name": "Salwador",
+  "alternate": "El Salvador",
+  "alpha2": "SV",
+  "alpha3": "SLV",
+  "numeric": "222",
+  "capital": [
+   "San Salvador"
+  ],
+  "tld": [
+   ".sv"
+  ],
+  "phone": [
+   "+503"
+  ],
+  "independent": true,
+  "population": 6338193,
+  "area": 21040
+ },
+ {
+  "name": "San Marino",
+  "alternate": "San Marino",
+  "alpha2": "SM",
+  "alpha3": "SMR",
+  "numeric": "674",
+  "capital": [
+   "City of San Marino"
+  ],
+  "tld": [
+   ".sm"
+  ],
+  "phone": [
+   "+378"
+  ],
+  "independent": true,
+  "population": 33977,
+  "area": 61.2
+ },
+ {
+  "name": "Somalia",
+  "alternate": "Somalia",
+  "alpha2": "SO",
+  "alpha3": "SOM",
+  "numeric": "706",
+  "capital": [
+   "Mogadiszu"
+  ],
+  "tld": [
+   ".so"
+  ],
+  "phone": [
+   "+252"
+  ],
+  "independent": true,
+  "population": 19009151,
+  "area": 637657
+ },
+ {
+  "name": "Saint-Pierre i Miquelon",
+  "alternate": "Saint Pierre and Miquelon",
+  "alpha2": "PM",
+  "alpha3": "SPM",
+  "numeric": "666",
+  "capital": [
+   "Saint-Pierre"
+  ],
+  "tld": [
+   ".pm"
+  ],
+  "phone": [
+   "+508"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Serbia",
+  "alternate": "Serbia",
+  "alpha2": "RS",
+  "alpha3": "SRB",
+  "numeric": "688",
+  "capital": [
+   "Belgrad"
+  ],
+  "tld": [
+   ".rs",
+   ".срб"
+  ],
+  "phone": [
+   "+381"
+  ],
+  "independent": true,
+  "population": 6586476,
+  "area": 88490
+ },
+ {
+  "name": "Sudan Południowy",
+  "alternate": "South Sudan",
+  "alpha2": "SS",
+  "alpha3": "SSD",
+  "numeric": "728",
+  "capital": [
+   "Juba"
+  ],
+  "tld": [
+   ".ss"
+  ],
+  "phone": [
+   "+211"
+  ],
+  "independent": true,
+  "population": 11943408,
+  "area": 646883
+ },
+ {
+  "name": "Wyspy Świętego Tomasza i Książęca",
+  "alternate": "São Tomé and Príncipe",
+  "alpha2": "ST",
+  "alpha3": "STP",
+  "numeric": "678",
+  "capital": [
+   "São Tomé"
+  ],
+  "tld": [
+   ".st"
+  ],
+  "phone": [
+   "+239"
+  ],
+  "independent": true,
+  "population": 235536,
+  "area": 960
+ },
+ {
+  "name": "Surinam",
+  "alternate": "Suriname",
+  "alpha2": "SR",
+  "alpha3": "SUR",
+  "numeric": "740",
+  "capital": [
+   "Paramaribo"
+  ],
+  "tld": [
+   ".sr"
+  ],
+  "phone": [
+   "+597"
+  ],
+  "independent": true,
+  "population": 634431,
+  "area": 163820
+ },
+ {
+  "name": "Słowacja",
+  "alternate": "Slovakia",
+  "alpha2": "SK",
+  "alpha3": "SVK",
+  "numeric": "703",
+  "capital": [
+   "Bratysława"
+  ],
+  "tld": [
+   ".sk"
+  ],
+  "phone": [
+   "+421"
+  ],
+  "independent": true,
+  "population": 5422069,
+  "area": 49030
+ },
+ {
+  "name": "Słowenia",
+  "alternate": "Slovenia",
+  "alpha2": "SI",
+  "alpha3": "SVN",
+  "numeric": "705",
+  "capital": [
+   "Lublana"
+  ],
+  "tld": [
+   ".si"
+  ],
+  "phone": [
+   "+386"
+  ],
+  "independent": true,
+  "population": 2127400,
+  "area": 20480
+ },
+ {
+  "name": "Szwecja",
+  "alternate": "Sweden",
+  "alpha2": "SE",
+  "alpha3": "SWE",
+  "numeric": "752",
+  "capital": [
+   "Sztokholm"
+  ],
+  "tld": [
+   ".se"
+  ],
+  "phone": [
+   "+46"
+  ],
+  "independent": true,
+  "population": 10569709,
+  "area": 528860
+ },
+ {
+  "name": "Eswatini",
+  "alternate": "Eswatini",
+  "alpha2": "SZ",
+  "alpha3": "SWZ",
+  "numeric": "748",
+  "capital": [
+   "Lobamba"
+  ],
+  "tld": [
+   ".sz"
+  ],
+  "phone": [
+   "+268"
+  ],
+  "independent": true,
+  "population": 1242822,
+  "area": 17364
+ },
+ {
+  "name": "Sint Maarten",
+  "alternate": "Sint Maarten",
+  "alpha2": "SX",
+  "alpha3": "SXM",
+  "numeric": "534",
+  "capital": [
+   "Philipsburg"
+  ],
+  "tld": [
+   ".sx"
+  ],
+  "phone": [
+   "+1721"
+  ],
+  "independent": false,
+  "population": 43350,
+  "area": 34
+ },
+ {
+  "name": "Seszele",
+  "alternate": "Seychelles",
+  "alpha2": "SC",
+  "alpha3": "SYC",
+  "numeric": "690",
+  "capital": [
+   "Victoria"
+  ],
+  "tld": [
+   ".sc"
+  ],
+  "phone": [
+   "+248"
+  ],
+  "independent": true,
+  "population": 121354,
+  "area": 457
+ },
+ {
+  "name": "Syria",
+  "alternate": "Syria",
+  "alpha2": "SY",
+  "alpha3": "SYR",
+  "numeric": "760",
+  "capital": [
+   "Damaszek"
+  ],
+  "tld": [
+   ".sy",
+   "سوريا."
+  ],
+  "phone": [
+   "+963"
+  ],
+  "independent": true,
+  "population": 24672760,
+  "area": 185180
+ },
+ {
+  "name": "Turks i Caicos",
+  "alternate": "Turks and Caicos Islands",
+  "alpha2": "TC",
+  "alpha3": "TCA",
+  "numeric": "796",
+  "capital": [
+   "Cockburn Town"
+  ],
+  "tld": [
+   ".tc"
+  ],
+  "phone": [
+   "+1649"
+  ],
+  "independent": false,
+  "population": 46535,
+  "area": 948.23
+ },
+ {
+  "name": "Czad",
+  "alternate": "Chad",
+  "alpha2": "TD",
+  "alpha3": "TCD",
+  "numeric": "148",
+  "capital": [
+   "Ndżamena"
+  ],
+  "tld": [
+   ".td"
+  ],
+  "phone": [
+   "+235"
+  ],
+  "independent": true,
+  "population": 20299123,
+  "area": 1284000
+ },
+ {
+  "name": "Togo",
+  "alternate": "Togo",
+  "alpha2": "TG",
+  "alpha3": "TGO",
+  "numeric": "768",
+  "capital": [
+   "Lomé"
+  ],
+  "tld": [
+   ".tg"
+  ],
+  "phone": [
+   "+228"
+  ],
+  "independent": true,
+  "population": 8406558,
+  "area": 56785
+ },
+ {
+  "name": "Tajlandia",
+  "alternate": "Thailand",
+  "alpha2": "TH",
+  "alpha3": "THA",
+  "numeric": "764",
+  "capital": [
+   "Bangkok"
+  ],
+  "tld": [
+   ".th",
+   ".ไทย"
+  ],
+  "phone": [
+   "+66"
+  ],
+  "independent": true,
+  "population": 71668011,
+  "area": 513115
+ },
+ {
+  "name": "Tadżykistan",
+  "alternate": "Tajikistan",
+  "alpha2": "TJ",
+  "alpha3": "TJK",
+  "numeric": "762",
+  "capital": [
+   "Duszanbe"
+  ],
+  "tld": [
+   ".tj"
+  ],
+  "phone": [
+   "+992"
+  ],
+  "independent": true,
+  "population": 10590927,
+  "area": 141379
+ },
+ {
+  "name": "Tokelau",
+  "alternate": "Tokelau",
+  "alpha2": "TK",
+  "alpha3": "TKL",
+  "numeric": "772",
+  "capital": [
+   "Fakaofo"
+  ],
+  "tld": [
+   ".tk"
+  ],
+  "phone": [
+   "+690"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Turkmenistan",
+  "alternate": "Turkmenistan",
+  "alpha2": "TM",
+  "alpha3": "TKM",
+  "numeric": "795",
+  "capital": [
+   "Aszchabad"
+  ],
+  "tld": [
+   ".tm"
+  ],
+  "phone": [
+   "+993"
+  ],
+  "independent": true,
+  "population": 7494498,
+  "area": 491209
+ },
+ {
+  "name": "Timor Wschodni",
+  "alternate": "Timor-Leste",
+  "alpha2": "TL",
+  "alpha3": "TLS",
+  "numeric": "626",
+  "capital": [
+   "Dili"
+  ],
+  "tld": [
+   ".tl"
+  ],
+  "phone": [
+   "+670"
+  ],
+  "independent": true,
+  "population": 1400638,
+  "area": 14870
+ },
+ {
+  "name": "Tonga",
+  "alternate": "Tonga",
+  "alpha2": "TO",
+  "alpha3": "TON",
+  "numeric": "776",
+  "capital": [
+   "Nuku'alofa"
+  ],
+  "tld": [
+   ".to"
+  ],
+  "phone": [
+   "+676"
+  ],
+  "independent": true,
+  "population": 104175,
+  "area": 749
+ },
+ {
+  "name": "Trynidad i Tobago",
+  "alternate": "Trinidad and Tobago",
+  "alpha2": "TT",
+  "alpha3": "TTO",
+  "numeric": "780",
+  "capital": [
+   "Port of Spain"
+  ],
+  "tld": [
+   ".tt"
+  ],
+  "phone": [
+   "+1868"
+  ],
+  "independent": true,
+  "population": 1368333,
+  "area": 5128
+ },
+ {
+  "name": "Tunezja",
+  "alternate": "Tunisia",
+  "alpha2": "TN",
+  "alpha3": "TUN",
+  "numeric": "788",
+  "capital": [
+   "Tunis"
+  ],
+  "tld": [
+   ".tn"
+  ],
+  "phone": [
+   "+216"
+  ],
+  "independent": true,
+  "population": 12277109,
+  "area": 163610
+ },
+ {
+  "name": "Turcja",
+  "alternate": "Türkiye",
+  "alpha2": "TR",
+  "alpha3": "TUR",
+  "numeric": "792",
+  "capital": [
+   "Ankara"
+  ],
+  "tld": [
+   ".tr"
+  ],
+  "phone": [
+   "+90"
+  ],
+  "independent": true,
+  "population": 85518661,
+  "area": 785350
+ },
+ {
+  "name": "Tuvalu",
+  "alternate": "Tuvalu",
+  "alpha2": "TV",
+  "alpha3": "TUV",
+  "numeric": "798",
+  "capital": [
+   "Funafuti"
+  ],
+  "tld": [
+   ".tv"
+  ],
+  "phone": [
+   "+688"
+  ],
+  "independent": true,
+  "population": 9646,
+  "area": 26
+ },
+ {
+  "name": "Tajwan",
+  "alternate": "Taiwan",
+  "alpha2": "TW",
+  "alpha3": "TWN",
+  "numeric": "158",
+  "capital": [
+   "Taipei"
+  ],
+  "tld": [
+   ".tw",
+   ".台灣",
+   ".台湾"
+  ],
+  "phone": [
+   "+886"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Tanzania",
+  "alternate": "Tanzania",
+  "alpha2": "TZ",
+  "alpha3": "TZA",
+  "numeric": "834",
+  "capital": [
+   "Dodoma"
+  ],
+  "tld": [
+   ".tz"
+  ],
+  "phone": [
+   "+255"
+  ],
+  "independent": true,
+  "population": 68560157,
+  "area": 945500
+ },
+ {
+  "name": "Uganda",
+  "alternate": "Uganda",
+  "alpha2": "UG",
+  "alpha3": "UGA",
+  "numeric": "800",
+  "capital": [
+   "Kampala"
+  ],
+  "tld": [
+   ".ug"
+  ],
+  "phone": [
+   "+256"
+  ],
+  "independent": true,
+  "population": 50015092,
+  "area": 241551
+ },
+ {
+  "name": "Ukraina",
+  "alternate": "Ukraine",
+  "alpha2": "UA",
+  "alpha3": "UKR",
+  "numeric": "804",
+  "capital": [
+   "Kijów"
+  ],
+  "tld": [
+   ".ua",
+   ".укр"
+  ],
+  "phone": [
+   "+380"
+  ],
+  "independent": true,
+  "population": 37860221,
+  "area": 603550
+ },
+ {
+  "name": "Dalekie Wyspy Mniejsze Stanów Zjednoczonych",
+  "alternate": "United States Minor Outlying Islands",
+  "alpha2": "UM",
+  "alpha3": "UMI",
+  "numeric": "581",
+  "capital": [],
+  "tld": [
+   ".us"
+  ],
+  "phone": [
+   "+268"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Urugwaj",
+  "alternate": "Uruguay",
+  "alpha2": "UY",
+  "alpha3": "URY",
+  "numeric": "858",
+  "capital": [
+   "Montevideo"
+  ],
+  "tld": [
+   ".uy"
+  ],
+  "phone": [
+   "+598"
+  ],
+  "independent": true,
+  "population": 3386588,
+  "area": 176215
+ },
+ {
+  "name": "Stany Zjednoczone",
+  "alternate": "United States",
+  "alpha2": "US",
+  "alpha3": "USA",
+  "numeric": "840",
+  "capital": [
+   "Washington D.C."
+  ],
+  "tld": [
+   ".us"
+  ],
+  "phone": [
+   "+1201",
+   "+1202",
+   "+1203",
+   "+1205",
+   "+1206",
+   "+1207",
+   "+1208",
+   "+1209",
+   "+1210",
+   "+1212",
+   "+1213",
+   "+1214",
+   "+1215",
+   "+1216",
+   "+1217",
+   "+1218",
+   "+1219",
+   "+1220",
+   "+1223",
+   "+1224",
+   "+1225",
+   "+1227",
+   "+1228",
+   "+1229",
+   "+1231",
+   "+1234",
+   "+1239",
+   "+1240",
+   "+1248",
+   "+1251",
+   "+1252",
+   "+1253",
+   "+1254",
+   "+1256",
+   "+1260",
+   "+1262",
+   "+1267",
+   "+1269",
+   "+1270",
+   "+1272",
+   "+1274",
+   "+1276",
+   "+1279",
+   "+1281",
+   "+1283",
+   "+1301",
+   "+1302",
+   "+1303",
+   "+1304",
+   "+1305",
+   "+1307",
+   "+1308",
+   "+1309",
+   "+1310",
+   "+1312",
+   "+1313",
+   "+1314",
+   "+1315",
+   "+1316",
+   "+1317",
+   "+1318",
+   "+1319",
+   "+1320",
+   "+1321",
+   "+1323",
+   "+1325",
+   "+1326",
+   "+1327",
+   "+1330",
+   "+1331",
+   "+1332",
+   "+1334",
+   "+1336",
+   "+1337",
+   "+1339",
+   "+1341",
+   "+1346",
+   "+1347",
+   "+1351",
+   "+1352",
+   "+1360",
+   "+1361",
+   "+1364",
+   "+1380",
+   "+1385",
+   "+1386",
+   "+1401",
+   "+1402",
+   "+1404",
+   "+1405",
+   "+1406",
+   "+1407",
+   "+1408",
+   "+1409",
+   "+1410",
+   "+1412",
+   "+1413",
+   "+1414",
+   "+1415",
+   "+1417",
+   "+1419",
+   "+1423",
+   "+1424",
+   "+1425",
+   "+1430",
+   "+1432",
+   "+1434",
+   "+1435",
+   "+1440",
+   "+1442",
+   "+1443",
+   "+1445",
+   "+1447",
+   "+1448",
+   "+1458",
+   "+1463",
+   "+1464",
+   "+1469",
+   "+1470",
+   "+1475",
+   "+1478",
+   "+1479",
+   "+1480",
+   "+1484",
+   "+1500",
+   "+1501",
+   "+1502",
+   "+1503",
+   "+1504",
+   "+1505",
+   "+1507",
+   "+1508",
+   "+1509",
+   "+1510",
+   "+1512",
+   "+1513",
+   "+1515",
+   "+1516",
+   "+1517",
+   "+1518",
+   "+1520",
+   "+1521",
+   "+1522",
+   "+1523",
+   "+1524",
+   "+1525",
+   "+1526",
+   "+1527",
+   "+1528",
+   "+1529",
+   "+1530",
+   "+1531",
+   "+1532",
+   "+1533",
+   "+1534",
+   "+1535",
+   "+1538",
+   "+1539",
+   "+1540",
+   "+1541",
+   "+1542",
+   "+1543",
+   "+1544",
+   "+1545",
+   "+1546",
+   "+1547",
+   "+1549",
+   "+1550",
+   "+1551",
+   "+1552",
+   "+1553",
+   "+1554",
+   "+1556",
+   "+1557",
+   "+1558",
+   "+1559",
+   "+1561",
+   "+1562",
+   "+1563",
+   "+1564",
+   "+1566",
+   "+1567",
+   "+1569",
+   "+1570",
+   "+1571",
+   "+1572",
+   "+1573",
+   "+1574",
+   "+1575",
+   "+1577",
+   "+1578",
+   "+1580",
+   "+1582",
+   "+1585",
+   "+1586",
+   "+1588",
+   "+1589",
+   "+1601",
+   "+1602",
+   "+1603",
+   "+1605",
+   "+1606",
+   "+1607",
+   "+1608",
+   "+1609",
+   "+1610",
+   "+1612",
+   "+1614",
+   "+1615",
+   "+1616",
+   "+1617",
+   "+1618",
+   "+1619",
+   "+1620",
+   "+1623",
+   "+1626",
+   "+1628",
+   "+1629",
+   "+1630",
+   "+1631",
+   "+1636",
+   "+1640",
+   "+1641",
+   "+1646",
+   "+1650",
+   "+1651",
+   "+1656",
+   "+1657",
+   "+1659",
+   "+1660",
+   "+1661",
+   "+1662",
+   "+1667",
+   "+1669",
+   "+1678",
+   "+1679",
+   "+1680",
+   "+1681",
+   "+1682",
+   "+1689",
+   "+1700",
+   "+1701",
+   "+1702",
+   "+1703",
+   "+1704",
+   "+1706",
+   "+1707",
+   "+1708",
+   "+1710",
+   "+1712",
+   "+1713",
+   "+1714",
+   "+1715",
+   "+1716",
+   "+1717",
+   "+1718",
+   "+1719",
+   "+1720",
+   "+1724",
+   "+1725",
+   "+1726",
+   "+1727",
+   "+1730",
+   "+1731",
+   "+1732",
+   "+1734",
+   "+1737",
+   "+1740",
+   "+1743",
+   "+1747",
+   "+1754",
+   "+1757",
+   "+1760",
+   "+1762",
+   "+1763",
+   "+1765",
+   "+1769",
+   "+1770",
+   "+1771",
+   "+1772",
+   "+1773",
+   "+1774",
+   "+1775",
+   "+1779",
+   "+1781",
+   "+1785",
+   "+1786",
+   "+1801",
+   "+1802",
+   "+1803",
+   "+1804",
+   "+1805",
+   "+1806",
+   "+1808",
+   "+1810",
+   "+1812",
+   "+1813",
+   "+1814",
+   "+1815",
+   "+1816",
+   "+1817",
+   "+1818",
+   "+1820",
+   "+1826",
+   "+1828",
+   "+1830",
+   "+1831",
+   "+1832",
+   "+1838",
+   "+1839",
+   "+1840",
+   "+1843",
+   "+1845",
+   "+1847",
+   "+1848",
+   "+1850",
+   "+1854",
+   "+1856",
+   "+1857",
+   "+1858",
+   "+1859",
+   "+1860",
+   "+1862",
+   "+1863",
+   "+1864",
+   "+1865",
+   "+1870",
+   "+1872",
+   "+1878",
+   "+1901",
+   "+1903",
+   "+1904",
+   "+1906",
+   "+1907",
+   "+1908",
+   "+1909",
+   "+1910",
+   "+1912",
+   "+1913",
+   "+1914",
+   "+1915",
+   "+1916",
+   "+1917",
+   "+1918",
+   "+1919",
+   "+1920",
+   "+1925",
+   "+1928",
+   "+1929",
+   "+1930",
+   "+1931",
+   "+1934",
+   "+1936",
+   "+1937",
+   "+1938",
+   "+1940",
+   "+1941",
+   "+1943",
+   "+1945",
+   "+1947",
+   "+1948",
+   "+1949",
+   "+1951",
+   "+1952",
+   "+1954",
+   "+1956",
+   "+1959",
+   "+1970",
+   "+1971",
+   "+1972",
+   "+1973",
+   "+1975",
+   "+1978",
+   "+1979",
+   "+1980",
+   "+1983",
+   "+1984",
+   "+1985",
+   "+1986",
+   "+1989"
+  ],
+  "independent": true,
+  "population": 340003797,
+  "area": 9831510
+ },
+ {
+  "name": "Uzbekistan",
+  "alternate": "Uzbekistan",
+  "alpha2": "UZ",
+  "alpha3": "UZB",
+  "numeric": "860",
+  "capital": [
+   "Taszkent"
+  ],
+  "tld": [
+   ".uz"
+  ],
+  "phone": [
+   "+998"
+  ],
+  "independent": true,
+  "population": 36361859,
+  "area": 448923
+ },
+ {
+  "name": "Watykan",
+  "alternate": "Vatican City",
+  "alpha2": "VA",
+  "alpha3": "VAT",
+  "numeric": "336",
+  "capital": [
+   "Vatican City"
+  ],
+  "tld": [
+   ".va"
+  ],
+  "phone": [
+   "+3906698",
+   "+379"
+  ],
+  "independent": true,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Saint Vincent i Grenadyny",
+  "alternate": "Saint Vincent and the Grenadines",
+  "alpha2": "VC",
+  "alpha3": "VCT",
+  "numeric": "670",
+  "capital": [
+   "Kingstown"
+  ],
+  "tld": [
+   ".vc"
+  ],
+  "phone": [
+   "+1784"
+  ],
+  "independent": true,
+  "population": 100616,
+  "area": 389
+ },
+ {
+  "name": "Wenezuela",
+  "alternate": "Venezuela",
+  "alpha2": "VE",
+  "alpha3": "VEN",
+  "numeric": "862",
+  "capital": [
+   "Caracas"
+  ],
+  "tld": [
+   ".ve"
+  ],
+  "phone": [
+   "+58"
+  ],
+  "independent": true,
+  "population": 28405543,
+  "area": 912050
+ },
+ {
+  "name": "Brytyjskie Wyspy Dziewicze",
+  "alternate": "British Virgin Islands",
+  "alpha2": "VG",
+  "alpha3": "VGB",
+  "numeric": "092",
+  "capital": [
+   "Road Town"
+  ],
+  "tld": [
+   ".vg"
+  ],
+  "phone": [
+   "+1284"
+  ],
+  "independent": false,
+  "population": 39471,
+  "area": 151
+ },
+ {
+  "name": "Wyspy Dziewicze Stanów Zjednoczonych",
+  "alternate": "United States Virgin Islands",
+  "alpha2": "VI",
+  "alpha3": "VIR",
+  "numeric": "850",
+  "capital": [
+   "Charlotte Amalie"
+  ],
+  "tld": [
+   ".vi"
+  ],
+  "phone": [
+   "+1340"
+  ],
+  "independent": false,
+  "population": 104377,
+  "area": 348
+ },
+ {
+  "name": "Wietnam",
+  "alternate": "Vietnam",
+  "alpha2": "VN",
+  "alpha3": "VNM",
+  "numeric": "704",
+  "capital": [
+   "Hanoi"
+  ],
+  "tld": [
+   ".vn"
+  ],
+  "phone": [
+   "+84"
+  ],
+  "independent": true,
+  "population": 100987686,
+  "area": 331338.31
+ },
+ {
+  "name": "Vanuatu",
+  "alternate": "Vanuatu",
+  "alpha2": "VU",
+  "alpha3": "VUT",
+  "numeric": "548",
+  "capital": [
+   "Port Vila"
+  ],
+  "tld": [
+   ".vu"
+  ],
+  "phone": [
+   "+678"
+  ],
+  "independent": true,
+  "population": 327777,
+  "area": 12189
+ },
+ {
+  "name": "Wallis i Futuna",
+  "alternate": "Wallis and Futuna",
+  "alpha2": "WF",
+  "alpha3": "WLF",
+  "numeric": "876",
+  "capital": [
+   "Mata-Utu"
+  ],
+  "tld": [
+   ".wf"
+  ],
+  "phone": [
+   "+681"
+  ],
+  "independent": false,
+  "population": null,
+  "area": null
+ },
+ {
+  "name": "Samoa",
+  "alternate": "Samoa",
+  "alpha2": "WS",
+  "alpha3": "WSM",
+  "numeric": "882",
+  "capital": [
+   "Apia"
+  ],
+  "tld": [
+   ".ws"
+  ],
+  "phone": [
+   "+685"
+  ],
+  "independent": true,
+  "population": 218019,
+  "area": 2840
+ },
+ {
+  "name": "Jemen",
+  "alternate": "Yemen",
+  "alpha2": "YE",
+  "alpha3": "YEM",
+  "numeric": "887",
+  "capital": [
+   "Sana'a"
+  ],
+  "tld": [
+   ".ye"
+  ],
+  "phone": [
+   "+967"
+  ],
+  "independent": true,
+  "population": 40583164,
+  "area": 527968
+ },
+ {
+  "name": "Południowa Afryka",
+  "alternate": "South Africa",
+  "alpha2": "ZA",
+  "alpha3": "ZAF",
+  "numeric": "710",
+  "capital": [
+   "Pretoria",
+   "Bloemfontein",
+   "Kapsztad"
+  ],
+  "tld": [
+   ".za"
+  ],
+  "phone": [
+   "+27"
+  ],
+  "independent": true,
+  "population": 64007187,
+  "area": 1219602
+ },
+ {
+  "name": "Zambia",
+  "alternate": "Zambia",
+  "alpha2": "ZM",
+  "alpha3": "ZMB",
+  "numeric": "894",
+  "capital": [
+   "Lusaka"
+  ],
+  "tld": [
+   ".zm"
+  ],
+  "phone": [
+   "+260"
+  ],
+  "independent": true,
+  "population": 21314956,
+  "area": 752612
+ },
+ {
+  "name": "Zimbabwe",
+  "alternate": "Zimbabwe",
+  "alpha2": "ZW",
+  "alpha3": "ZWE",
+  "numeric": "716",
+  "capital": [
+   "Harare"
+  ],
+  "tld": [
+   ".zw"
+  ],
+  "phone": [
+   "+263"
+  ],
+  "independent": true,
+  "population": 16634373,
+  "area": 390760
+ }
+]

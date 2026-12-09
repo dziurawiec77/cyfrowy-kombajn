@@ -49,3 +49,35 @@ register('czas', () => import('./tool-time.js'), [
   ['losowanie', 'Losowanie i koło decyzyjne', 'Podaj opcje i wylosuj pozycję na kole.'],
   ['lista', 'Generator list kontrolnych', 'Stwórz listę do odhaczania i pobierz jako Markdown lub TXT.']
 ]);
+
+register('geografia', () => import('./tool-geo.js'), [
+  ['panstwa', 'Porównywarka państw', 'Porównaj ludność i powierzchnię dwóch państw albo terytoriów.'],
+  ['flagi', 'Flagi, stolice i kody', 'Sprawdź flagę, stolicę oraz kody państw i terytoriów.'],
+  ['odleglosc', 'Odległość geograficzna', 'Oblicz odległość po powierzchni między dwoma punktami.'],
+  ['wspolrzedne', 'Konwerter współrzędnych', 'Przelicz zapis dziesiętny oraz stopnie, minuty i sekundy.'],
+  ['gestosc', 'Gęstość zaludnienia', 'Podziel liczbę ludności przez powierzchnię w km².']
+]);
+
+register('statystyka', () => import('./tool-stats.js'), [
+  ['opisowa', 'Statystyka opisowa', 'Oblicz średnią, medianę, kwartyle, wariancję i inne miary.'],
+  ['korelacja', 'Korelacja Pearsona i Spearmana', 'Oceń siłę i kierunek zależności między parami obserwacji.'],
+  ['liczebnosc', 'Liczebność próby', 'Oszacuj wymaganą próbę do badania proporcji.'],
+  ['ufnosc', 'Przedziały ufności', 'Wyznacz przedział dla średniej lub proporcji.'],
+  ['chi2', 'Test chi-kwadrat', 'Sprawdź niezależność cech lub zgodność z rozkładem.'],
+  ['wykrescsv', 'Tabele i wykresy z CSV', 'Wyświetl tabelę i wykres z wybranych kolumn.'],
+  ['oceny', 'Średnia ważona ocen', 'Oblicz średnią z ocen i przypisanych im wag.'],
+  ['apa', 'Bibliografia APA 7', 'Ułóż bibliografię książek, artykułów i stron z podanych danych.'],
+  ['csvjson', 'Konwerter CSV i JSON', 'Zamień tabelę CSV na tablicę obiektów JSON albo odwrotnie.'],
+  ['fiszki', 'Fiszki', 'Twórz zestawy, powtarzaj materiał i wymieniaj pliki z kartami.']
+]);
+
+register('obrazy', () => import('./tool-image.js'), [
+  ['konwersja', 'Konwerter obrazów', 'Przekonwertuj plik między JPG, PNG i WebP.'],
+  ['przytnij', 'Wymiary i przycinanie', 'Wybierz kadr, zmień wymiary i pobierz plik PNG.'],
+  ['kolaz', 'Kolaże', 'Połącz zdjęcia na wspólnym obrazie z regulowaną siatką.'],
+  ['znak', 'Znak wodny', 'Dodaj tekstowy znak wodny z własnym rozmiarem i kryciem.'],
+  ['exif', 'Odczyt EXIF', 'Odczytaj metadane zdjęcia, w tym dostępne dane aparatu i GPS.'],
+  ['palety', 'Generator palet kolorów', 'Wybierz kolor bazowy i wygeneruj zgodną paletę.'],
+  ['kolory', 'Pobieranie kolorów z obrazu', 'Wybierz dowolny piksel i odczytaj jego kolor.']
+]);
+

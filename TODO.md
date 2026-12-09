@@ -12,13 +12,13 @@
 
 ## Obrazy i grafika (7)
 
-- [ ] Konwersja JPG, PNG i WebP
-- [ ] Wymiary i przycinanie
-- [ ] Kolaże
-- [ ] Znaki wodne
-- [ ] Odczyt EXIF
-- [ ] Palety kolorystyczne
-- [ ] Pobieranie kolorów z obrazu
+- [x] Konwersja JPG, PNG i WebP
+- [x] Wymiary i przycinanie
+- [x] Kolaże
+- [x] Znaki wodne
+- [x] Odczyt EXIF
+- [x] Palety kolorystyczne
+- [x] Pobieranie kolorów z obrazu
 
 ## Tekst (8)
 
@@ -46,16 +46,16 @@
 
 ## Statystyka i studia (10)
 
-- [ ] Statystyka opisowa
-- [ ] Korelacje Pearsona i Spearmana
-- [ ] Liczebność próby
-- [ ] Przedziały ufności
-- [ ] Test chi-kwadrat
-- [ ] Tabele i wykresy CSV
-- [ ] Średnia ważona ocen
-- [ ] APA 7
-- [ ] CSV i JSON w obu kierunkach
-- [ ] Fiszki
+- [x] Statystyka opisowa
+- [x] Korelacje Pearsona i Spearmana
+- [x] Liczebność próby
+- [x] Przedziały ufności
+- [x] Test chi-kwadrat
+- [x] Tabele i wykresy CSV
+- [x] Średnia ważona ocen
+- [x] APA 7
+- [x] CSV i JSON w obu kierunkach
+- [x] Fiszki
 
 ## Czas i organizacja (7)
 
@@ -69,11 +69,11 @@
 
 ## Geografia (5)
 
-- [ ] Powierzchnia i ludność państw
-- [ ] Flagi, stolice i kody
-- [ ] Odległość geograficzna
-- [ ] Konwersja współrzędnych
-- [ ] Gęstość zaludnienia
+- [x] Powierzchnia i ludność państw
+- [x] Flagi, stolice i kody
+- [x] Odległość geograficzna
+- [x] Konwersja współrzędnych
+- [x] Gęstość zaludnienia
 
 ## Wydanie
 

@@ -1,5 +1,6 @@
 """Run against the production build on localhost or the verified Pages URL."""
 import argparse
+import base64
 import re
 from playwright.sync_api import sync_playwright, expect
 
@@ -211,6 +212,183 @@ with sync_playwright() as pw:
         page.get_by_role("button", name="Pobierz Markdown").click()
     assert open(checklist.value.path(), encoding="utf-8").read().splitlines() == ["- [x] Rozdział 1", "- [ ] Rozdział 2"]
 
+    tool("panstwa")
+    page.get_by_role("button", name="Porównaj", exact=True).click()
+    expect(page.get_by_role("columnheader", name="Polska")).to_be_visible()
+    expect(page.get_by_role("row", name=re.compile("Ludność 36.?559.?233"))).to_be_visible()
+    page.get_by_label("Drugie państwo lub terytorium").select_option("AQ")
+    page.get_by_role("button", name="Porównaj", exact=True).click()
+    expect(page.get_by_role("row", name=re.compile("Ludność.*Brak danych"))).to_be_visible()
+
+    tool("flagi")
+    page.get_by_label("Szukaj nazwy, stolicy lub kodu").fill("Portugalia")
+    page.get_by_role("button", name="Pokaż dane kraju").click()
+    flag = page.get_by_role("img", name="Flaga: Portugalia")
+    expect(flag).to_be_visible()
+    assert flag.evaluate("image => image.complete && image.naturalWidth > 0")
+    expect(page.get_by_role("row", name="Kod 3-literowy PRT")).to_be_visible()
+
+    tool("odleglosc")
+    for label, value in [("Szerokość punktu A", "0"), ("Długość punktu A", "0"), ("Szerokość punktu B", "0"), ("Długość punktu B", "1")]:
+        page.get_by_label(label).fill(value)
+    page.get_by_role("button", name="Oblicz odległość").click()
+    expect(page.get_by_role("row", name="Kilometry 111,195")).to_be_visible()
+
+    tool("wspolrzedne")
+    page.get_by_label("Szerokość geograficzna").fill("52° 13′ 48″ N")
+    page.get_by_label("Długość geograficzna").fill("21,5")
+    page.get_by_role("button", name="Przelicz współrzędne").click()
+    expect(page.get_by_role("row", name=re.compile("Długość 21,5° 21° 30′"))).to_be_visible()
+
+    tool("gestosc")
+    page.get_by_label("Liczba ludności").fill("360")
+    page.get_by_label("Powierzchnia w km²").fill("2,5")
+    page.get_by_role("button", name="Oblicz gęstość").click()
+    expect(page.get_by_text("Gęstość: 144 os./km².")).to_be_visible()
+
+    tool("opisowa")
+    page.get_by_label("Dane liczbowe").fill("1,5; 2,5; 3,5; 4,5")
+    page.get_by_role("button", name="Oblicz statystyki").click()
+    expect(page.get_by_role("row", name="Średnia 3", exact=True)).to_be_visible()
+
+    tool("korelacja")
+    page.get_by_label("Zmienna X").fill("1; 2; 3")
+    page.get_by_label("Zmienna Y").fill("3; 2; 1")
+    page.get_by_role("button", name="Oblicz korelacje").click()
+    expect(page.get_by_role("row", name="Spearman ρ -1")).to_be_visible()
+
+    tool("liczebnosc")
+    page.get_by_role("button", name="Oblicz liczebność").click()
+    expect(page.get_by_role("row", name="Minimalna liczebność 385")).to_be_visible()
+
+    tool("ufnosc")
+    page.get_by_label("Pomiary próby").fill("1;2;3;4;5")
+    page.get_by_role("button", name="Wyznacz przedział").click()
+    expect(page.get_by_role("row", name="Dolna granica 1,036757")).to_be_visible()
+    page.get_by_label("Przedział dla").select_option("proportion")
+    page.get_by_label("Liczba sukcesów").fill("0")
+    page.get_by_label("Liczba prób").fill("10")
+    page.get_by_role("button", name="Wyznacz przedział").click()
+    expect(page.get_by_role("row", name="Górna granica 27,75328%")).to_be_visible()
+
+    tool("chi2")
+    page.get_by_label("Tabela liczebności (wiersze i średniki)").fill("10;20\n20;10")
+    page.get_by_role("button", name="Oblicz test χ²").click()
+    expect(page.get_by_role("row", name="Stopnie swobody 1")).to_be_visible()
+    expect(page.get_by_text(re.compile("odrzucono hipotezę zerową"))).to_be_visible()
+
+    tool("wykrescsv")
+    page.get_by_label("Lub wklej dane CSV").fill("Grupa;Dochód\nA;30,5\nB;32")
+    page.get_by_role("button", name="Utwórz tabelę i wykres").click()
+    expect(page.get_by_role("row", name="A 30,5")).to_be_visible()
+    page.get_by_label("Rodzaj wykresu").select_option("bar")
+    expect(page.locator("svg.data-chart rect")).to_have_count(2)
+
+    tool("oceny")
+    page.get_by_label("Ocena i waga w każdym wierszu").fill("3;1\n5;2")
+    page.get_by_role("button", name="Oblicz średnią ważoną").click()
+    expect(page.get_by_role("row", name="Średnia ważona 4,333333")).to_be_visible()
+
+    tool("apa")
+    page.get_by_label("Autorzy w zapisie APA (rozdziel średnikiem)").fill("Kowalski, A.")
+    page.get_by_label("Tytuł źródła").fill("Materiały przykładowe do testu")
+    page.get_by_label("Wydawca / czasopismo / nazwa serwisu").fill("Wydawca testowy")
+    page.get_by_role("button", name="Dodaj do bibliografii").click()
+    expect(page.get_by_text(re.compile(r"Kowalski, A. \(n.d.\)."))).to_be_visible()
+    expect(page.locator(".bibliography i")).to_have_text("Materiały przykładowe do testu")
+
+    tool("csvjson")
+    page.get_by_label("Lub wklej dane CSV").fill("A;B\n1;ż")
+    page.get_by_role("button", name="Konwertuj dane").click()
+    expect(page.get_by_label("Wynik")).to_have_value(re.compile(r'"A":"1","B":"ż"'))
+    page.get_by_label("Kierunek").select_option("to-csv")
+    page.get_by_label("Wklej tablicę obiektów JSON").fill('[{"A":"=1+1","B":"ż"}]')
+    page.get_by_role("button", name="Konwertuj dane").click()
+    expect(page.get_by_label("Wynik")).to_have_value("A;B\n'=1+1;ż")
+
+    tool("fiszki")
+    page.get_by_label("Nazwa zestawu").fill("Próba")
+    page.get_by_role("button", name="Utwórz zestaw").click()
+    page.get_by_label("Przód fiszki").fill("Pytanie testowe")
+    page.get_by_label("Tył fiszki").fill("Odpowiedź testowa")
+    page.get_by_role("button", name="Dodaj fiszkę").click()
+    page.get_by_role("button", name="Odwróć").click()
+    expect(page.get_by_text("Odpowiedź testowa", exact=True)).to_be_visible()
+    with page.expect_download() as cards:
+        page.get_by_role("button", name="Pobierz zestawy").click()
+    page.get_by_label("Import zestawów (.json)").set_input_files(cards.value.path())
+    page.get_by_role("button", name="Dodaj zestawy z pliku").click()
+    expect(page.get_by_text("Importowane zestawy: 1.")).to_be_visible()
+
+    red = {"name": "czerwony.png", "mimeType": "image/png", "buffer": base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAFUlEQVR4nGP8z0AaYCJR/aiGEaMBAGavARexRZOyAAAAAElFTkSuQmCC")}
+    blue = {"name": "niebieski.png", "mimeType": "image/png", "buffer": base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAAF0lEQVR4nGNkYPjPQApgIkn1qIYRpAEAZLEBF1xzSw4AAAAASUVORK5CYII=")}
+    jpg = {"name": "exif.jpg", "mimeType": "image/jpeg", "buffer": base64.b64decode("/9j/4AAQSkZJRgABAQAAAQABAAD/4QBQRXhpZgAATU0AKgAAAAgAAgEPAAIAAAASAAAAJgEQAAIAAAAPAAAAOAAAAABUZXN0b3d5IHByb2R1Y2VudABLb21iYWpuIFRlc3QgMQAA/9sAQwAIBgYHBgUIBwcHCQkICgwUDQwLCwwZEhMPFB0aHx4dGhwcICQuJyAiLCMcHCg3KSwwMTQ0NB8nOT04MjwuMzQy/9sAQwEJCQkMCwwYDQ0YMiEcITIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIy/8AAEQgADAAQAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/aAAwDAQACEQMRAD8A7KiiitjI/9k=")}
+
+    tool("konwersja")
+    page.get_by_label("Plik graficzny", exact=True).set_input_files(red)
+    page.get_by_label("Format wyniku").select_option("webp")
+    page.get_by_role("button", name="Konwertuj obraz").click()
+    with page.expect_download() as converted:
+        page.get_by_role("button", name="Pobierz obraz").click()
+    assert open(converted.value.path(), "rb").read()[8:12] == b"WEBP"
+    page.get_by_label("Format wyniku").select_option("jpg")
+    page.get_by_role("button", name="Konwertuj obraz").click()
+    with page.expect_download() as jpeg:
+        page.get_by_role("button", name="Pobierz obraz").click()
+    assert open(jpeg.value.path(), "rb").read(2) == b"\xff\xd8"
+
+    tool("przytnij")
+    page.get_by_label("Plik graficzny").set_input_files(red)
+    page.get_by_label("Początek X (px)").fill("3")
+    page.get_by_label("Szerokość kadru (px)").fill("6")
+    page.get_by_label("Szerokość wyniku (px)").fill("12")
+    page.get_by_role("button", name="Przytnij lub przeskaluj").click()
+    expect(page.get_by_text("12 × 24 px")).to_be_visible()
+    page.get_by_label("Początek X (px)").fill("99")
+    page.get_by_role("button", name="Przytnij lub przeskaluj").click()
+    expect(page.get_by_text(re.compile("wewnątrz pliku"))).to_be_visible()
+
+    tool("kolaz")
+    page.get_by_label("Pliki graficzne").set_input_files([red, blue])
+    page.get_by_label("Bok kafelka (px)").fill("100")
+    page.get_by_role("button", name="Utwórz kolaż").click()
+    expect(page.get_by_text("236 × 124 px")).to_be_visible()
+
+    tool("znak")
+    page.get_by_label("Plik graficzny").set_input_files(red)
+    page.get_by_label("Treść znaku wodnego").fill("K")
+    page.get_by_label("Rozmiar (% krótszego boku)").fill("45")
+    page.get_by_role("button", name="Dodaj znak wodny").click()
+    with page.expect_download() as watermarked:
+        page.get_by_role("button", name="Pobierz obraz").click()
+    assert open(watermarked.value.path(), "rb").read() != red["buffer"]
+
+    tool("exif")
+    page.get_by_label("Plik graficzny").set_input_files(jpg)
+    page.get_by_role("button", name="Odczytaj EXIF").click()
+    expect(page.get_by_role("row", name="Model Kombajn Test 1")).to_be_visible()
+    page.get_by_label("Plik graficzny").set_input_files(red)
+    page.get_by_role("button", name="Odczytaj EXIF").click()
+    expect(page.get_by_text("W obrazie nie znaleziono danych EXIF.")).to_be_visible()
+
+    tool("palety")
+    page.get_by_label("Harmonia").select_option("triad")
+    expect(page.locator(".palette-card")).to_have_count(5)
+    with page.expect_download() as colors:
+        page.get_by_role("button", name="Pobierz paletę CSS").click()
+    assert "--kolor-5" in open(colors.value.path(), encoding="utf-8").read()
+
+    tool("kolory")
+    page.get_by_label("Plik graficzny").set_input_files(blue)
+    page.get_by_role("button", name="Wczytaj obraz").click()
+    page.get_by_label("Współrzędna X").fill("15")
+    page.get_by_label("Współrzędna Y").fill("11")
+    page.get_by_role("button", name="Pobierz kolor piksela").click()
+    expect(page.get_by_text(re.compile(r"#0000FF · RGB\(0, 0, 255\)"))).to_be_visible()
+    page.get_by_label("Współrzędna X").fill("16")
+    page.get_by_role("button", name="Pobierz kolor piksela").click()
+    expect(page.get_by_text(re.compile("poprawne współrzędne"))).to_be_visible()
+
     page.get_by_role("link", name="Ustawienia", exact=True).click()
     page.get_by_label("Motyw", exact=True).select_option("dark")
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
@@ -239,4 +417,4 @@ with sync_playwright() as pw:
     assert errors == [], errors
     assert external == [], external
     browser.close()
-    print("25/25 narzędzi Tekst, Informatyka i internet oraz Czas i organizacja; wspólny interfejs i offline: OK")
+    print("47/47 narzędzi w sześciu kategoriach; wspólny interfejs i offline: OK")

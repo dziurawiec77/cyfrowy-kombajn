@@ -134,3 +134,15 @@ canvas { max-width: 100%; height: auto }
 .task-list { margin: 0; padding: 0; list-style: none; }
 .task-list li { padding: .5rem 0; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: .75rem; overflow-wrap: anywhere; }
 .task-done label { text-decoration: line-through; color: var(--muted); }
+.country-flag { max-width: 100%; height: auto; border: 1px solid var(--line); }
+.sources { padding: .6rem 0; }
+details summary { cursor: pointer; font-weight: 650; color: var(--accent); }
+.bibliography ol { display: grid; overflow-wrap: anywhere; gap: .75rem; }
+.bibliography li button { margin-left: .5rem; }
+.flashcard { border-radius: .8rem; padding: 1rem; border: 1px solid var(--line); background: var(--chip); min-height: 7rem; display: grid; gap: .45rem; }
+.flashcard strong { white-space: pre-wrap; overflow-wrap: anywhere; }
+.image-result { display: block; max-width: 100%; max-height: 65vh; width: auto; height: auto; object-fit: contain; object-position: left; }
+.picker-preview { cursor: crosshair; }
+.palette-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: .6rem; }
+.palette-card { display: grid; gap: .35rem; }
+.swatch { display: block; width: 100%; min-width: 5rem; height: 3.2rem; border: 1px solid var(--line); border-radius: .55rem; }
