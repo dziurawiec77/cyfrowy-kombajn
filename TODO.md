@@ -89,4 +89,5 @@
 - [x] Kontrola produkcyjna 54/54, bramka i zasoby, publikacja Vercel.
 - [x] Wyłączenie GitHub Pages oraz starego workflow publikacyjnego (HTTP 404).
 - [ ] Potwierdzenie przez właściciela zakresu instalacji aplikacji Vercel w GitHub, połączenie projektu z main i weryfikacja automatycznego wdrożenia.
-- [ ] Przygotowanie kompletnego archiwum V1.1 po synchronizacji dokumentacji i CI.
+- [x] CI testujący publiczny i prywatny wariant bez publikacji Pages; obie instalacje PWA zaliczone.
+- [ ] Zapis kompletnego archiwum V1.1.
