@@ -31,4 +31,14 @@
 
 - 35/35 testów w Node.js: 31 wcześniejszych oraz 4 dla bramki, bezpośrednich zasobów, podpisu, czasu sesji, ograniczenia prób, rozdzielenia instancji i żądań cross-origin.
 - Test przeglądarkowy publicznego wariantu: 54/54 narzędzia, cztery szerokości, 114 widoków axe (po 57 w jasnym i ciemnym motywie), manifest, PWA i offline.
-- Prywatny wariant na lokalnym serwerze: 54/54 narzędzia, cztery szerokości, 114 widoków axe, bramka w dwóch motywach, Enter, pokazanie hasła, zapamiętanie motywu, PWA, blokada w wielu kartach, kontrola zasobów bez sesji i brak dostępu offline. Test używał wyłącznie sztucznych danych sesji. Weryfikacja produkcyjna nastąpi po publikacji.
+- Prywatny wariant na lokalnym serwerze: 54/54 narzędzia, cztery szerokości, 114 widoków axe, bramka w dwóch motywach, Enter, pokazanie hasła, zapamiętanie motywu, PWA, blokada w wielu kartach, kontrola zasobów bez sesji i brak dostępu offline. Test używał wyłącznie sztucznych danych sesji. Weryfikacja produkcyjna opisana poniżej.
+
+## V1.1 — rzeczywiste wdrożenie produkcyjne
+
+- Vercel Hobby, produkcja: **https://cyfrowy-kombajn.vercel.app/**. Wdrożenie `dpl_HHGzbFhL7ShnU7qQjAbTPSoy4ek2`, READY, źródło `ad7cfbb2948b25ace3f9d44c6c0616a2bb89a1b9`.
+- Wynik pełnej regresji na publicznie osiągalnym, prywatnym adresie: **54/54**, 4 szerokości, 114 widoków axe (jasny i ciemny), bramka, sesja, blokada między kartami, ochrona offline i instalowalność PWA — OK.
+- HTTP 200 dla bramki; bez sesji bezpośrednie żądania app.js, manifestu, Service Workera i zasobów PDF zwracają HTTP 401 oraz Cache-Control: no-store. Po odblokowaniu komplet narzędzi działa. Po blokadzie brak wejścia z cache.
+- Włączono limit IP Vercel WAF, 20 żądań POST logowania/600 s, oprócz limitu 5 błędów/10 minut w aplikacji. Liczniki lokalne instancji nie stanowią współdzielonej bazy danych; reguła WAF ogranicza próby także pomiędzy instancjami.
+- Poprzedni workflow GitHub Pages wyłączony ręcznie, produkcyjny adres GitHub Pages zwraca HTTP 404. Repozytorium zachowane.
+- Ograniczenia: testy axe to automatyczny audyt wybranych reguł, nie pełna certyfikacja WCAG. Testy nie obejmowały fizycznego telefonu. Prywatny wariant wymaga internetu; zamknięcie sesji nie usuwa zapisywanych lokalnie danych użytkownika. Kod repozytorium celowo pozostał publiczny.
+- Pełne automatyczne wdrożenia z GitHub: oczekują na potwierdzenie dostępu istniejącej integracji Vercel do tego repozytorium. Obecna produkcja została wdrożona bezpośrednio z GitHub i przetestowana.

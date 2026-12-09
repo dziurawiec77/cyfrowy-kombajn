@@ -20,3 +20,5 @@
 - Dodano nagłówkowe ikony motywów i wspólny mechanizm preferencji.
 - Dodano prywatną kompilację Vercel, bramkę serwerową, podpisaną sesję, limit prób i blokadę kart.
 - Rozdzielono publiczną, samodzielną kompilację offline od prywatnego wariantu z sieciowym Service Workerem.
+
+- Zweryfikowano produkcyjne wdrożenie Vercel, wynik regresji 54/54. Wyłączono starą publikację i workflow GitHub Pages. Zachowano historię oraz publiczne źródła.

@@ -86,5 +86,7 @@
 
 - [x] Katalog bez widocznych pustych wartości oraz przełącznik motywów.
 - [x] Prywatna funkcja Vercel, sesja, ograniczenie prób i mechanizm blokowania.
-- [ ] Kontrola produkcyjna, połączenie Git, wyłączenie Pages po sprawdzeniu Vercela.
-- [ ] Archiwum V1.1.
+- [x] Kontrola produkcyjna 54/54, bramka i zasoby, publikacja Vercel.
+- [x] Wyłączenie GitHub Pages oraz starego workflow publikacyjnego (HTTP 404).
+- [ ] Potwierdzenie przez właściciela zakresu instalacji aplikacji Vercel w GitHub, połączenie projektu z main i weryfikacja automatycznego wdrożenia.
+- [ ] Przygotowanie kompletnego archiwum V1.1 po synchronizacji dokumentacji i CI.

@@ -2,7 +2,7 @@
 
 Statyczna aplikacja z 54 narzędziami po polsku, podzielonymi na 7 kategorii. Operacje na treści plików i danych odbywają się na urządzeniu użytkownika.
 
-[Stan wdrożenia](PROJECT_STATE.md) · [Lista prac](TODO.md) · [Wznowienie](RESUME.md) · [Przybornik](https://dziurawiec77.github.io/przybornik/)
+[Produkcja Vercel](https://cyfrowy-kombajn.vercel.app/) · [Stan wdrożenia](PROJECT_STATE.md) · [Lista prac](TODO.md) · [Wznowienie](RESUME.md) · [Przybornik](https://dziurawiec77.github.io/przybornik/)
 
 ## Uruchomienie lokalne
 
@@ -63,4 +63,4 @@ Ciasteczko sesyjne ma podpis HMAC, flagi Secure, HttpOnly i SameSite=Strict. Wyg
 
 Przycisk „Zablokuj aplikację” usuwa ciasteczko sesji, wywołuje blokadę w otwartych kartach i usuwa cache projektu. Prywatny Service Worker nie zapisuje żadnych odpowiedzi. Kod jest nadal dostępny publicznie w repozytorium. Dane lokalne przeglądarki pozostają zapisane po blokadzie; ich eksport/import jest możliwy w ustawieniach aplikacji.
 
-Aby przenieść dane z poprzedniego adresu na nowy, wyeksportuj kopię JSON na poprzedniej domenie i przywróć ją po odblokowaniu nowej aplikacji. Przeglądarki oddzielają pamięć lokalną poszczególnych domen.
+Dawne GitHub Pages zostało wyłączone. Jeśli masz wcześniej wyeksportowaną kopię JSON, przywróć ją po odblokowaniu nowej aplikacji. Przeglądarki oddzielają pamięć lokalną poszczególnych domen. Stara, wcześniej pobrana publiczna wersja PWA może pozostawać na urządzeniu; usuń ją z przeglądarki, jeśli już jej nie potrzebujesz.
